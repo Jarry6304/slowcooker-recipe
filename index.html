@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慢燉鍋互動食譜</title>
+<meta name="claude:search" content="豬肉慢燉與舒肥的互動食譜和操作手冊。先選一種肉，分成慢燉（半月軟骨、梅花肉塊、牛腱心、梅花火鍋片、牛肉火鍋片）和舒肥（松阪豬、牛炒肉片）兩類，把食材牌拖進鍋子的不同時段，再用模擬面板練習慢燉鍋的按鍵順序，頁面會依開始時間排出做法時間表。頁面上方有一台可旋轉的 3D 慢燉鍋放在廚房檯面上，食材會以實體模型掉進鍋裡，食材依實際外形建模（玉米粒、蓮藕孔、捲起的火鍋肉片），選到的食材會掉進鍋裡，並列出每樣食材的特性、前處理和這個組合的優化建議；畫面下方有幾個固定視角可以切換，也能拖動自由旋轉；可切換實體與透視兩種檢視，面板直接在機身上操作。白底鈷藍配不鏽鋼灰，黑色面板與紅色數字顯示。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{/* 方向：青花瓷的白底鈷藍＋不鏽鋼灰；黑面板與紅色數字只出現在機器上；手機優先單欄；食材是一字一牌 */
+--bg:#E8EDF1;--surface:#FFFFFF;--ink:#13202B;--muted:#566674;--line:#C6D1D9;--accent:#1D4E9E;--accent-soft:#DCE7F7;--steel:#AEB9C2;--good:#1F7A4D;--warn:#A86400;--bad:#B3261E;--broth:#EBDDAE;--water:#BFD9EE;
+--display:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif;--body:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E151B;--surface:#17212A;--ink:#E7EEF3;--muted:#96A6B3;--line:#2C3A46;--accent:#8DB4F7;--accent-soft:#1B2C47;--steel:#5E6C78;--good:#5CC792;--warn:#F0B04A;--bad:#F2807A;--broth:#8A7B45;--water:#2A4A63}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0E151B;--surface:#17212A;--ink:#E7EEF3;--muted:#96A6B3;--line:#2C3A46;--accent:#8DB4F7;--accent-soft:#1B2C47;--steel:#5E6C78;--good:#5CC792;--warn:#F0B04A;--bad:#F2807A;--broth:#8A7B45;--water:#2A4A63}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.25}
+h2{font-size:1.5rem}
+section{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.note{color:var(--muted);font-size:.875rem;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{gap:6px}
+.eyebrow{font-size:.8125rem;color:var(--muted);letter-spacing:.04em;margin:0}
+.top h1{font-size:2.25rem;color:var(--accent)}
+.top p.lead{margin:0;max-width:34em}
+</style>
+<header class="top" style="display:flex;flex-direction:column">
+  <p class="eyebrow">漢美馳 5.6L 舒肥慢燉鍋 · 33970-TW</p>
+  <h1>今晚這一鍋</h1>
+  <p class="lead">選一種肉、加料，選到的食材會掉進這台鍋。畫面下方可以換視角。</p>
+  <div class="modebar">
+    <div class="seg" role="radiogroup" aria-label="食譜顯示方式">
+      <label><input type="radio" name="rmode" id="rmFull" value="full" checked>詳細版食譜</label>
+      <label><input type="radio" name="rmode" id="rmFlow" value="flow">簡易流程圖</label></div>
+    <a class="jump" href="#plan">看食譜 ↓</a>
+  </div>
+  <p class="note" id="modeNote" aria-live="polite"></p>
+</header>
+
+<style>
+:root{--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--shot:#E0481F;--aim:#0F8B8D}
+.mono{font:500 .75rem/1.3 var(--mono);letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.studio{display:flex;flex-direction:column;gap:28px}
+.planbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;justify-content:space-between}
+.plantitle{display:flex;flex-direction:column;gap:2px;min-width:0}
+.plantitle .mono{color:var(--muted)}
+.stagegrid{display:contents}
+.stage{position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0 8px;margin:-6px 0 -8px;display:flex;flex-direction:column;width:100%;max-width:860px;align-self:center}
+.screen{position:relative;aspect-ratio:16/9;background:#D9E2E8;border-radius:14px;overflow:hidden}
+.stage.over .screen{outline:4px solid var(--accent);outline-offset:-4px}
+.screen .view{position:absolute;inset:0}
+.screen canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.hud{position:absolute;display:flex;gap:6px;align-items:center}
+.hud.tl{top:8px;left:8px}.hud.tr{top:8px;right:8px}
+.chipbtn{min-height:34px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.8125rem;font-weight:700;cursor:pointer}
+.seg.sm{border-radius:999px}
+.seg.sm label{padding:6px 11px;font-size:.8125rem}
+.caption{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding:7px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.8125rem;font-weight:700;line-height:1.4;min-height:2.3em}
+.caption .dot{margin-top:.35em}
+.caption.say{border-left:4px solid var(--accent);color:var(--ink)}
+.caption.say .dot{display:none}
+.sequence{gap:10px}
+.sequence .mono{color:var(--muted)}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px;margin-top:8px}
+.vchip{min-height:34px;padding:5px 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.8125rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
+.vchip .mono{color:var(--muted)}
+.vchip.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.vchip.on .mono{color:inherit;opacity:.75}
+.shot{flex:none;width:132px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}
+.thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#C9D3DA;border:2px solid transparent}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tm{position:absolute;left:5px;top:5px;background:rgba(19,32,43,.78);color:#fff;padding:1px 5px;border-radius:4px;font-size:.6875rem}
+.shot .nm{font-size:.8125rem;font-weight:700}
+.shot.on .thumb{border-color:var(--shot)}
+.shot.on .nm{color:var(--shot)}
+.machine.sr3d:not(:focus-within){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
+.no3d #stage,.no3d #planbar,.no3d #goSolid{display:none}
+</style>
+<div class="studio">
+<section id="favs" aria-labelledby="h-favs">
+  <h2 id="h-favs">我的最愛</h2>
+  <ul class="favs" id="favList"></ul>
+  <p class="note" id="favEmpty">還沒有最愛。調好一鍋之後按「加入最愛」，下次打開直接點就能套用。</p>
+  <p class="note" id="favMsg" aria-live="polite"></p>
+  <p class="note">最愛和目前選的組合只存在這台裝置的瀏覽器，不會上傳。清除瀏覽資料就會消失。<button type="button" class="linkbtn" id="clearLocal">清除這台裝置上的資料</button></p>
+</section>
+<div class="planbar" id="planbar">
+  <div class="plantitle"><h2 id="planTitle">慢燉鍋</h2></div>
+  <button type="button" class="favbtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>加入最愛</span></button>
+</div>
+<div class="stagegrid">
+<div class="stage" id="stage">
+  <div class="screen">
+    <div class="view" id="stage3d" role="img" aria-label="慢燉鍋的 3D 場景，可以拖動旋轉、兩指縮放"></div>
+    <div class="hud tl"><div class="seg sm" role="radiogroup" aria-label="檢視方式">
+      <label><input type="radio" name="vmode" id="vmS" value="solid">實體</label>
+      <label><input type="radio" name="vmode" id="vmX" value="xray" checked>透視</label></div></div>
+    <div class="hud tr"><button type="button" class="chipbtn" id="camReset">視角回正</button></div>
+  </div>
+  <div class="views" id="rail" aria-label="視角"></div>
+  <div class="caption status ok" id="stageStatus"><span class="dot"></span><span></span></div>
+</div>
+</div>
+<style>
+.meats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.meats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#meatList{display:flex;flex-direction:column;gap:18px}
+.mgroup{display:flex;flex-direction:column;gap:8px}
+.mgroup h3{font-size:1.25rem;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+.mgroup h3 b{font:700 .75rem/1.3 var(--body);letter-spacing:.08em;color:var(--accent)}
+.mgroup h3 small{font:400 .8125rem/1.3 var(--body);color:var(--muted);flex-basis:100%}
+.meat{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer;min-width:0}
+.meat input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.meat:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.meat:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.meat .g{grid-row:1/4;align-self:start;font:700 2.25rem/1.1 var(--display);color:var(--accent)}
+.meat .n{font-weight:700}
+.meat .s{font-size:.8125rem;color:var(--muted);line-height:1.45}
+.meat .how{justify-self:start;margin-top:3px;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);background:var(--surface)}
+.setrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.875rem;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg label{position:relative;padding:9px 12px;font-size:.9375rem;color:var(--ink);cursor:pointer}
+.seg label+label{border-left:1px solid var(--line)}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--accent);color:var(--surface);font-weight:700}
+.seg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:-3px}
+#startTime{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-height:42px}
+.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0;overflow:hidden}
+.summary div{padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.summary div:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
+.summary div:last-child{border-left:1px solid var(--line)}
+.summary .k{font-size:.75rem;color:var(--muted)}
+.summary .v{font:700 1.125rem/1.3 var(--display);overflow-wrap:anywhere}
+</style>
+<section id="meat" aria-labelledby="h-meat">
+  <h2 id="h-meat">先選肉，慢燉或舒肥</h2>
+  <div role="radiogroup" aria-labelledby="h-meat" id="meatList"></div>
+  <div class="setrow">
+    <div class="field" id="heatField">
+      <span id="heatLabel">什麼時候要喝</span>
+      <div class="seg" role="radiogroup" aria-labelledby="heatLabel">
+        <label><input type="radio" name="heat" id="heatLo" value="lo" checked>睡前放，起床喝</label>
+        <label><input type="radio" name="heat" id="heatHi" value="hi">當天要喝</label>
+      </div>
+    </div>
+    <label class="field" for="startTime">幾點按開始
+      <input type="time" id="startTime" value="00:00" step="600">
+    </label>
+  </div>
+  <div class="card summary" id="summary" aria-live="polite"></div>
+  <p class="note" id="meatSay"></p>
+</section>
+
+<style>
+.tile{flex:none;width:58px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;background:none;cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.tile .face{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:700 1.625rem/1 var(--display);border:1.5px solid rgba(19,32,43,.28);box-shadow:0 2px 0 rgba(19,32,43,.18)}
+.tile .nm{font-size:.6875rem;line-height:1.2;text-align:center;color:var(--ink);overflow-wrap:anywhere}
+.tile.dim .face{opacity:.45}
+.tile.dim .nm{color:var(--muted)}
+.tile.used .face{outline:2px solid var(--accent);outline-offset:2px}
+.tile.lift{opacity:.3}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) scale(1.15);filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+.potwrap{display:flex;flex-direction:column;gap:8px}
+.potwrap svg{width:100%;height:auto;display:block;max-width:440px;margin:0 auto}
+.status{display:flex;gap:8px;align-items:center;font-size:.9375rem;font-weight:700}
+.status .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--good)}
+.status.warn .dot{background:var(--warn)}.status.warn{color:var(--warn)}
+.status.bad .dot{background:var(--bad)}.status.bad{color:var(--bad)}
+.status.ok{color:var(--good)}
+.water{display:flex;flex-direction:column;gap:2px;font-size:.875rem;color:var(--muted)}
+.water input{width:100%;accent-color:var(--accent);min-height:32px}
+.zones{display:flex;flex-direction:column;gap:10px}
+.zone{border:2px dashed var(--line);border-radius:14px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px;min-height:88px}
+.zone.over{border-color:var(--accent);background:var(--accent-soft)}
+.zone .zh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.zone .zt{font-weight:700}
+.zone .zw{font-size:.8125rem;color:var(--muted)}
+.zone .chips{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;align-items:flex-start}
+.zone .empty{font-size:.8125rem;color:var(--muted);align-self:center}
+.hint{min-height:1.6em;margin:0;font-size:.875rem;padding:8px 10px;border-radius:10px;background:var(--accent-soft);color:var(--ink)}
+.hint.warn{background:transparent;border:1px solid var(--warn);color:var(--warn)}
+.pal{display:flex;flex-direction:column;gap:10px}
+.pal>div{display:flex;flex-direction:column;gap:8px}
+.pal h3{font:700 .8125rem/1.2 var(--body);color:var(--muted);display:flex;gap:6px;align-items:center}
+.pal h3 i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.pal .row{display:flex;flex-wrap:wrap;gap:10px 8px}
+.btn{align-self:flex-start;padding:9px 14px;border-radius:10px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);font-weight:700;cursor:pointer;min-height:42px}
+.btn:disabled{opacity:.45;cursor:default}
+.build{display:flex;flex-direction:column;gap:14px}
+@media (min-width:720px){.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}}
+.col{display:contents}
+.potwrap{order:1}#hint{order:2}#palette{order:3}#zones{order:4}#resetCombo{order:5}
+@media (min-width:720px){.col{display:flex;flex-direction:column;gap:12px;min-width:0}}
+</style>
+<section id="build" aria-labelledby="h-build">
+  <h2 id="h-build">把食材放進鍋裡</h2>
+  <p class="note">點一下食材牌，會自動放到建議的時段；長按後可以拖到別的時段，或直接拖進上面的鍋子。再點一次就拿掉。</p>
+  <div class="build">
+    <div class="col">
+      <div class="card potwrap">
+        <div id="pot" style="aspect-ratio:340/236"></div>
+        <div class="status ok" id="potStatus" aria-live="polite"><span class="dot"></span><span id="potText"></span></div>
+        <label class="water" id="waterField" for="water"><span>熱水 <b class="num" id="waterVal"></b> ml</span>
+          <input type="range" id="water" min="800" max="2600" step="100" value="1500">
+        </label>
+      </div>
+      <p class="hint" id="hint" aria-live="polite"></p>
+      <div class="zones" id="zones"></div>
+    </div>
+    <div class="col">
+      <div class="card pal" id="palette"></div>
+      <button class="btn" type="button" id="resetCombo">換回推薦組合</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.infolist{display:grid;gap:10px}
+@media (min-width:720px){.infolist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.icard{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:start}
+.icard .face{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:700 1.375rem/1 var(--display);border:1.5px solid rgba(19,32,43,.28);grid-row:1/3}
+.icard .ih{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.icard .ih b{font-size:1rem}
+.icard .qty{font-size:.8125rem;color:var(--muted)}
+.icard .when{font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}
+.icard dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:.9375rem}
+.icard dt{font-weight:700;color:var(--muted);white-space:nowrap}
+.icard dd{margin:0}
+.tips{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.tips li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line);font-size:.9375rem}
+.tips li:first-child{border-top:0;padding-top:0}
+.tips li:last-child{padding-bottom:0}
+.tag{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-top:2px}
+.tag.plus{background:var(--good);color:var(--surface)}
+.tag.warn{background:var(--warn);color:var(--surface)}
+</style>
+<section id="info" aria-labelledby="h-info">
+  <h2 id="h-info">食材特性與前處理</h2>
+  <p class="note">只列這一鍋用到的。在上面加料或拿掉，這裡會跟著變。</p>
+  <div class="infolist" id="infoList"></div>
+</section>
+<section id="tips" aria-labelledby="h-tips">
+  <h2 id="h-tips">這鍋可以更好</h2>
+  <ul class="tips card" id="tipList"></ul>
+</section>
+
+<style>
+.target{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.target b{font:700 1.25rem/1.3 var(--display);color:var(--accent)}
+.coach{margin:0;padding:10px 12px;border-left:4px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;font-weight:700}
+.machine{background:#0B0D10;color:#D9DEE3;border:3px solid var(--steel);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 0 0 1px #2a2f36}
+.mtop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.leds{display:flex;flex-direction:column;gap:10px;font-size:.6875rem;letter-spacing:.06em;font-weight:700}
+.leds span{display:flex;align-items:center;gap:6px;color:#6B7480;white-space:nowrap}
+.leds span::before{content:"";width:8px;height:8px;border-radius:50%;background:#3A1512}
+.leds span.on{color:#F2F4F6}
+.leds span.on::before{background:#FF3B30;box-shadow:0 0 8px #FF3B30}
+.leds.bar span::before{width:14px;height:4px;border-radius:2px}
+.lcd{background:#150606;border-radius:10px;padding:10px 8px;display:grid;place-items:center;min-height:72px;border:1px solid #2a1010}
+.lcd svg{height:48px;width:auto;max-width:100%}
+.blink{animation:blink 1s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.25}}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.key{min-height:56px;border-radius:12px;border:1.5px solid #474E57;background:#1A1E23;color:#F2F4F6;font-weight:700;font-size:.875rem;letter-spacing:.03em;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.key:active{background:#2A3038}
+.key.start{border-color:#FF3B30}
+.key.start.lit{box-shadow:0 0 0 2px #FF3B30 inset}
+.key.next{border-color:#FFD34D;box-shadow:0 0 0 3px rgba(255,211,77,.35);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,211,77,.12)}}
+.key .big{font-size:1.25rem;line-height:1}
+.key.start{line-height:1.25;font-size:.8125rem}
+.simrow{display:flex;flex-wrap:wrap;gap:10px}
+.log{margin:0;min-height:1.6em;font-size:.875rem;color:var(--muted)}
+.steps{margin:0;padding:12px;list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;font-size:.9375rem}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8125rem;font-weight:700;border:1.5px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.steps li.done{color:var(--muted)}
+.steps li.done::before{content:"✓";background:var(--good);border-color:var(--good);color:var(--surface)}
+.steps li.now{font-weight:700}
+.steps li.now::before{border-color:var(--accent);color:var(--accent)}
+</style>
+<section id="panel" aria-labelledby="h-panel">
+  <h2 id="h-panel">在機身面板上按一次</h2>
+  <div class="target"><span class="note">這鍋要設成</span><b id="targetText"></b></div>
+  <p class="coach" id="coach" aria-live="polite"></p>
+  <div class="machine" aria-label="模擬面板">
+    <div class="mtop">
+      <div class="leds" id="modeLeds"><span data-m="sv">SOUS VIDE</span><span data-m="slow">SLOW COOK</span></div>
+      <div class="lcd" id="lcd" role="img" aria-label="顯示幕"></div>
+      <div class="leds bar" id="heatLeds"><span data-h="LO">LO</span><span data-h="HIGH">HIGH</span><span data-h="WARM">KEEP WARM</span></div>
+    </div>
+    <div class="keys">
+      <button type="button" class="key" id="kOn">ON/OFF</button>
+      <button type="button" class="key" id="kMode">MODE</button>
+      <button type="button" class="key" id="kTT">TEMP/TIME</button>
+      <button type="button" class="key" id="kDown" aria-label="向下"><span class="big">▼</span></button>
+      <button type="button" class="key" id="kUp" aria-label="向上"><span class="big">▲</span></button>
+      <button type="button" class="key start" id="kStart">START<br>CANCEL</button>
+    </div>
+  </div>
+  <div class="simrow">
+    <button type="button" class="btn" id="goSolid">看面板</button>
+    <button type="button" class="btn" id="ff" disabled>快轉</button>
+    <button type="button" class="btn" id="simReset">重來</button>
+  </div>
+  <p class="log" id="simLog" aria-live="polite"></p>
+  <ol class="steps card" id="stepList"></ol>
+  <p class="note">按「看面板」，直接點機身上的面板。▲▼ 長按可以連續調整，START / CANCEL 長按是取消。按鍵邏輯取自美版 33970 英文說明書，實機一開始顯示的數字、台版面板的字樣和排列可能不同。</p>
+</section>
+
+</div>
+
+<style>
+:root{--ph1:#B0307A;--ph2:#1D4E9E;--ph3:#C2410C;--phink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ph1:#D9539F;--ph2:#5B8DEF;--ph3:#E0692B;--phink:#0E151B}}
+:root[data-theme="dark"]{--ph1:#D9539F;--ph2:#5B8DEF;--ph3:#E0692B;--phink:#0E151B}
+.favbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 .875rem/1.2 var(--body);cursor:pointer;flex:none}
+.favbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.favbtn[aria-pressed="true"]{border-color:var(--bad)}
+.favbtn[aria-pressed="true"] svg{fill:var(--bad);stroke:var(--bad)}
+.favs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.favs:empty{display:none}
+.fav{display:grid;grid-template-columns:minmax(0,1fr) 48px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.fav.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.favgo{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;background:none;border:0;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.favgo .big{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:700 1.25rem/1 var(--display);border:1.5px solid rgba(19,32,43,.28)}
+.favgo .nm{display:block;font-weight:700}
+.favgo .sub{display:block;font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.favgo .row{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px;align-items:center}
+.favgo .row .more{font-size:.6875rem;color:var(--muted)}
+.favdel{border:0;border-left:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center}
+.favdel svg{width:20px;height:20px;fill:var(--bad)}
+.favgo:focus-visible,.favdel:focus-visible,.favbtn:focus-visible,.linkbtn:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.linkbtn{border:0;background:none;padding:0;margin-left:6px;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+#favMsg:empty{display:none}
+#favMsg .chipbtn{margin-left:8px}
+.modebar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}
+.modebar .jump{font-size:.875rem;font-weight:700;color:var(--accent)}
+#modeNote{margin:8px 0 0}
+body.flowmode #info,body.flowmode #tips,body.flowmode .only-full{display:none!important}
+body:not(.flowmode) .only-flow{display:none!important}
+.flow{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.fnode{position:relative;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.fnode.mach{background:var(--bg);border-style:dashed}
+.fnode+.fnode{margin-top:28px}
+.fnode+.fnode::before{content:"";position:absolute;left:50%;top:-26px;width:2px;height:16px;margin-left:-1px;background:var(--muted)}
+.fnode+.fnode::after{content:"";position:absolute;left:50%;top:-12px;margin-left:-6px;border:6px solid transparent;border-top:8px solid var(--muted);border-bottom:0}
+.fh{display:flex;align-items:baseline;gap:10px}
+.fh .ft{font:700 .9375rem/1.4 var(--display);color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fh h3{font:700 1rem/1.4 var(--body)}
+.frows{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.9375rem}
+.frows li{display:grid;grid-template-columns:20px 5.4em 12px minmax(0,1fr);gap:6px;align-items:start}
+.frows .face.mf{margin-top:2px}
+.frows .ar{color:var(--muted)}
+.fx,.fmust{margin:0;font-size:.875rem;color:var(--muted)}
+.viz{display:flex;flex-direction:column;gap:10px}
+.viz h3{font-size:1.125rem}
+.viz h3+p{margin:-6px 0 0}
+.face.mf{width:20px;height:20px;border-radius:5px;display:inline-grid;place-items:center;font:700 .75rem/1 var(--display);border:1px solid rgba(19,32,43,.3);flex:none}
+.tlwrap{position:relative;padding:30px 0 24px}
+.tlm{position:absolute;top:0;display:flex;gap:2px;white-space:nowrap;align-items:flex-start;border-left:1px solid var(--muted);padding-left:3px}
+.tlm.r{border-left:0;border-right:1px solid var(--muted);padding:0 3px 0 0}
+.tlm .more{font-size:.6875rem;color:var(--muted);align-self:center}
+.tlbar{display:flex;gap:2px;height:30px}
+.tlbar .tseg{min-width:4px;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--phink);font-size:.75rem;font-weight:700;white-space:nowrap}
+.tseg.p1,.sw.p1{background:var(--ph1)}.tseg.p2,.sw.p2{background:var(--ph2)}.tseg.p3,.sw.p3{background:var(--ph3)}
+.tlk{position:absolute;bottom:0;font:500 .75rem/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tlk::before{content:"";position:absolute;top:-6px;width:1px;height:6px;background:var(--muted);left:0}
+.tlk.mid{transform:translateX(-50%)}.tlk.mid::before{left:50%}
+.tlk.end::before{left:auto;right:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:.8125rem}
+.legend li{display:flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}
+.bars{display:grid;grid-template-columns:20px auto minmax(0,1fr) auto;gap:8px 8px;align-items:center;font-size:.8125rem}
+.bars .track{height:12px;display:flex}
+.bars .bar{height:12px;border-radius:0 4px 4px 0;background:var(--ph2);min-width:2px}
+.bars .val{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.total{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.875rem;padding-top:8px;border-top:1px solid var(--line)}
+.total b{font:700 1.125rem/1.2 var(--display)}
+.plan{margin:0;padding:14px;list-style:none;display:flex;flex-direction:column}
+.plan>li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px}
+.plan .t{font:700 1.0625rem/1.4 var(--display);color:var(--accent);font-variant-numeric:tabular-nums;text-align:right}
+.plan .t small{display:block;font:400 .6875rem/1.2 var(--body);color:var(--muted)}
+.plan .sb{position:relative;border-left:2px solid var(--line);padding:0 0 18px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.plan>li:last-child .sb{border-left-color:transparent;padding-bottom:0}
+.plan .sb::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.plan h3{font:700 1rem/1.4 var(--body)}
+.plan p{margin:0;font-size:.9375rem;color:var(--muted)}
+.ptiles{display:flex;flex-wrap:wrap;gap:8px 6px}
+.ptile{width:48px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ptile .face{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:700 1.25rem/1 var(--display);border:1.5px solid rgba(19,32,43,.28)}
+.ptile .nm{font-size:.6875rem;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.preps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.9375rem;color:var(--muted)}
+.preps li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start}
+.preps .face.mf{margin-top:2px}
+.preps b{color:var(--ink)}
+.lcdchip{align-self:flex-start;background:#150606;color:#FF5A4F;font:700 .875rem/1.2 var(--mono);letter-spacing:.04em;padding:6px 10px;border-radius:8px;border:1px solid #2a1010}
+.softchip{align-self:flex-start;font-size:.8125rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--ph3);color:var(--ink)}
+</style>
+<section id="plan" aria-labelledby="h-plan">
+  <div class="planbar"><h2 id="h-plan">做法與時間</h2><button type="button" class="favbtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>加入最愛</span></button></div>
+  <div class="card viz only-flow">
+    <p class="note">由上往下做。箭頭右邊是下鍋前一定要做的處理。</p>
+    <ol class="flow" id="flowList"></ol>
+  </div>
+  <div class="card viz only-full">
+    <h3>時間怎麼分配</h3>
+    <div class="tlwrap" id="tlWrap"></div>
+    <ul class="legend" id="tlLegend"></ul>
+  </div>
+  <div class="card viz only-full" id="compCard">
+    <h3>鍋裡裝了什麼</h3>
+    <p class="note">每樣料佔的體積，是估計值。</p>
+    <div class="bars" id="compBars"></div>
+    <div class="total" id="compTotal"></div>
+  </div>
+  <ol class="plan card only-full" id="planList"></ol>
+</section>
+
+<style>
+.checks{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.checks label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;cursor:pointer}
+.checks input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.donts{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;font-size:.9375rem}
+.care{display:grid;gap:14px}
+@media (min-width:720px){.care{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.care h3{font-size:1.125rem;margin-bottom:6px}
+footer{font-size:.8125rem;color:var(--muted)}
+footer a{color:var(--accent)}
+</style>
+<section id="care" aria-labelledby="h-care">
+  <h2 id="h-care">按下開始前看一眼</h2>
+  <div class="care">
+    <div class="card">
+      <h3>檢查</h3>
+      <ul class="checks" id="checkList"></ul>
+    </div>
+    <div class="card">
+      <h3>這台鍋不能這樣用</h3>
+      <ul class="donts">
+        <li>內鍋和鍋蓋不能放瓦斯爐、電磁爐、烤箱、微波爐。汆燙和煎肉另外用鍋。</li>
+        <li>KEEP WARM 只保溫已經煮好的熱食，不能拿來煮或復熱。</li>
+        <li>慢燉中途不要開蓋，每開一次都要多燉一段時間。</li>
+        <li>底座側面有加熱元件，運轉時很燙。拿內鍋戴隔熱手套。</li>
+        <li>開蓋時讓鍋蓋朝外傾斜。熱鍋蓋不要沖冷水，也不要放在濕檯面。</li>
+        <li>插頭直接插牆上插座，不接延長線。底座只能用濕布擦。</li>
+        <li>早上發現鍋子是冷的，代表半夜斷過電。不確定斷多久就不要喝。</li>
+      </ul>
+    </div>
+  </div>
+  <footer>
+    機器的按鍵順序、自動保溫、16 小時自動關機、裝填量與舒肥溫度表，取自
+    <a href="https://res.cloudinary.com/mediocre/image/upload/v1527624562/evxvh6uu5lv08hp2l3kw.pdf">Hamilton Beach 33970 英文說明書</a>。
+    牛炒肉片的 60°C、1 小時參考說明書牛排五分熟的設定，松阪豬的 63°C、2 小時參考豬排類的區間，說明書本身沒有這兩個部位。
+    食材搭配、份量、各時段的時間和鍋內容量（含「離鍋緣 5 公分約 3.7 公升」）是估計值，請依實際狀況調整。
+  </footer>
+</section>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+
+/* ---------- 資料 ---------- */
+var CAP=5.6,HALF=2.8,MAXV=3.7;
+var MEATS={
+  cart:{name:"半月軟骨",glyph:"骨",sub:"帶肉切塊 600 g",kind:"slow",lo:480,hi:300,vol:.6,blanch:3,mc:"#F4D9C9",chip:"LO 8 小時",
+    say:"軟骨的膠質要久燉才會軟糯，最適合睡前放、起床喝。",done:"筷子能輕鬆戳入軟骨就是好了。"},
+  butt:{name:"梅花肉塊",glyph:"梅",sub:"3–4 公分塊 600 g",kind:"slow",lo:420,hi:240,vol:.6,blanch:3,mc:"#E9A39A",chip:"LO 7 小時",
+    say:"梅花油花多，久燉也不柴，湯頭比軟骨濃。配番茄、洋蔥、馬鈴薯這類耐煮的料最對味。"},
+  shank:{name:"牛腱心",glyph:"腱",sub:"整條 2 條約 600 g",kind:"slow",lo:480,hi:300,vol:.6,blanch:5,mc:"#B9584C",mfg:"#fff",chip:"LO 8 小時",
+    say:"牛腱筋多，燉夠久筋才會化成膠質。整條下去燉，燉好再切，肉才不會散。清燉配蘿蔔；想吃紅燒就加醬油、豆瓣醬和滷包。",done:"牛腱撈出來放涼幾分鐘，逆紋切厚片再放回湯裡。"},
+  slice:{name:"梅花火鍋片",glyph:"片",sub:"300 g",kind:"base",lo:360,hi:180,vol:.3,blanch:0,chip:"湯底＋涮",
+    say:"薄片煮久會老。讓鍋子先把蔬菜湯底燉好，要喝之前把湯燒熱再涮肉片。",
+    swish:"肉片一片片攤開放入，蓋上 10 分鐘，確認沒有粉紅色再吃。趕時間就把湯舀到爐上的小鍋煮滾，涮 30–60 秒。"},
+  bslice:{name:"牛肉火鍋片",glyph:"牛",sub:"300 g",kind:"base",lo:360,hi:180,vol:.3,blanch:0,chip:"湯底＋涮",
+    say:"牛肉片比豬肉片更怕煮老。湯底先燉好，喝之前把湯燒熱，涮到變色就撈。",
+    swish:"肉片一片片攤開放入，變色就撈起來，大約 1–2 分鐘，不要泡在鍋裡。想要更嫩，把湯舀到爐上的小鍋煮滾，涮 10–20 秒。"},
+  jowl:{name:"松阪豬",glyph:"松",sub:"2 片約 400 g",kind:"sv",temp:63,time:120,mc:"#F2B8A6",chip:"63°C · 2 小時",
+    zt:["抹在肉上，一起封袋","煎香切片後，盛盤時加"],hint:"鹽、鹽麴、味噌選一種就好。",
+    say:"松阪好吃在脆彈，久燉就沒了。63°C 泡 2 小時，再下鍋煎香切片。這裡放的是調味，不是湯料。",
+    prepVerb:"擦乾，抹上",prepNone:"擦乾，不調味直接封也行",bagHow:"裝進耐熱夾鏈袋",
+    after:["取出、煎香、切片","袋子取出，肉擦乾。平底鍋大火，每面煎 30–60 秒上色。逆紋斜切薄片。"],serveWith:"配{plate}。",serveNone:"直接吃，或沾一點胡椒鹽。"},
+  bstir:{name:"牛炒肉片",glyph:"炒",sub:"300 g",kind:"sv",temp:60,time:60,mc:"#B9584C",mfg:"#fff",chip:"60°C · 1 小時",
+    zt:["醃料，和肉片一起封袋","回鍋快炒時加"],hint:"醬油已經有鹹味，鹽可以不加。",
+    say:"炒肉片最快的做法其實是直接下鍋炒。要用這台就走舒肥：醃好攤平封袋，60°C 泡 1 小時，回鍋大火拌 30 秒，會比直接炒嫩。不要拿去慢燉，薄片久燉會變成乾柴的肉絲。",
+    prepVerb:"拌入",prepNone:"不醃直接封也行",bagHow:"肉片攤平、盡量不重疊地裝進耐熱夾鏈袋",
+    after:["取出，回鍋大火快炒","平底鍋大火，先把{plate}炒香，肉片連袋裡的汁一起倒入，拌炒 20–30 秒就起鍋。肉已經熟了，炒久會老。"],serveWith:"趁熱吃，配飯或拌麵都行。",serveNone:"趁熱吃，配飯或拌麵都行。"}
+};
+var GROUPS=[
+  {title:"慢燉",en:"SLOW COOK",say:"食材直接進內鍋，久煮到軟",ids:["cart","butt","shank","slice","bslice"]},
+  {title:"舒肥",en:"SOUS VIDE",say:"封袋泡恆溫水，時間短、口感嫩",ids:["jowl","bstir"]}];
+var MEAT_ORDER=[];GROUPS.forEach(function(g){MEAT_ORDER=MEAT_ORDER.concat(g.ids)});
+/* fit: 2 推薦 1 可以搭 0 不建議；z 建議時段（zm 可依肉覆寫）；late 起鍋前幾分鐘放 */
+var ING=[
+ {id:"radish",name:"白蘿蔔",g:"蘿",c:"#F1F4EF",qty:"400 g",vol:.4,z:"start",fit:{cart:2,butt:2,shank:2,slice:2,bslice:2},tip:"削皮切 5 公分大塊，切小會化掉"},
+ {id:"corn",name:"玉米",g:"玉",c:"#F5C542",qty:"1 根",vol:.3,z:"start",fit:{cart:2,butt:2,shank:1,slice:2,bslice:2},tip:"切 3–4 公分小段"},
+ {id:"carrot",name:"紅蘿蔔",g:"紅",c:"#F08A3C",qty:"1 根",vol:.15,z:"start",fit:{cart:2,butt:2,shank:2,slice:1,bslice:1},tip:"切滾刀塊"},
+ {id:"tomato",name:"番茄",g:"茄",c:"#E0452F",fg:"#fff",qty:"2 顆",vol:.3,z:"start",fit:{cart:1,butt:2,shank:2,slice:2,bslice:2},tip:"切塊，湯會帶酸甜"},
+ {id:"onion",name:"洋蔥",g:"洋",c:"#E7D6EE",qty:"1 顆",vol:.25,z:"start",fit:{cart:1,butt:2,shank:2,slice:2,bslice:2},tip:"切大塊"},
+ {id:"potato",name:"馬鈴薯",g:"薯",c:"#E3C98A",qty:"2 顆",vol:.35,z:"start",fit:{cart:1,butt:2,shank:2,slice:1,bslice:1},tip:"切大塊，湯會稍微變濃"},
+ {id:"soy",name:"醬油",g:"醬",c:"#4A2E1F",fg:"#fff",qty:"3 大匙",qm:{bstir:"1 大匙"},vol:.04,z:"start",zm:{bstir:"bag"},fit:{cart:1,butt:1,shank:2,bstir:2},tip:"有鹹味了，鹽要減量"},
+ {id:"douban",name:"豆瓣醬",g:"瓣",c:"#9C2B1B",fg:"#fff",qty:"1 大匙",vol:.02,z:"start",fit:{cart:0,butt:1,shank:2},tip:"紅燒口味的底，會辣"},
+ {id:"spice",name:"滷包",g:"滷",c:"#7A5C3E",fg:"#fff",qty:"1 包",vol:.02,z:"start",fit:{cart:1,butt:1,shank:2},tip:"八角、花椒、桂皮那種，燉好撈掉"},
+ {id:"lotus",name:"蓮藕",g:"藕",c:"#DDBFA2",qty:"300 g",vol:.3,z:"start",fit:{cart:2,butt:1,shank:1,slice:0,bslice:0},tip:"切 1 公分厚片"},
+ {id:"burdock",name:"牛蒡",g:"蒡",c:"#A9825A",fg:"#fff",qty:"半根",vol:.15,z:"start",fit:{cart:2,butt:1,shank:1,slice:0,bslice:0},tip:"刷洗乾淨，斜切厚片"},
+ {id:"shiitake",name:"乾香菇",g:"菇",c:"#6B4E3D",fg:"#fff",qty:"5 朵",vol:.1,z:"start",fit:{cart:2,butt:2,shank:1,slice:2,bslice:2},tip:"先泡軟，泡香菇的水可以一起倒進去"},
+ {id:"scallop",name:"乾干貝",g:"貝",c:"#F3E2B8",qty:"4 顆",vol:.02,z:"start",fit:{cart:2,butt:1,shank:0,slice:1,bslice:1},tip:"沖一下直接放"},
+ {id:"jujube",name:"紅棗",g:"棗",c:"#A5281B",fg:"#fff",qty:"6 顆",vol:.03,z:"start",fit:{cart:2,butt:1,shank:1,slice:0,bslice:0},tip:"用刀劃一道，甜味才出得來"},
+ {id:"kimchi",name:"泡菜",g:"泡",c:"#D9482B",fg:"#fff",qty:"200 g",vol:.2,z:"start",fit:{cart:0,butt:1,shank:0,slice:2,bslice:2},tip:"連汁一起倒，鹽要減量"},
+ {id:"wintermelon",name:"冬瓜",g:"冬",c:"#CFE8C6",qty:"400 g",vol:.4,z:"late",late:120,fit:{cart:1,butt:1,shank:1,slice:1,bslice:1},tip:"去皮切大塊"},
+ {id:"yam",name:"山藥",g:"藥",c:"#F7F1E3",qty:"300 g",vol:.3,z:"late",late:90,fit:{cart:2,butt:1,shank:1,slice:0,bslice:0},tip:"戴手套削皮，切大塊"},
+ {id:"napa",name:"大白菜",g:"白",c:"#E6F2C9",qty:"1/4 顆",vol:.5,z:"late",late:60,fit:{cart:1,butt:1,shank:1,slice:2,bslice:2},tip:"切大片"},
+ {id:"cabbage",name:"高麗菜",g:"菜",c:"#B9DE9A",qty:"1/4 顆",vol:.5,z:"late",late:45,fit:{cart:1,butt:2,shank:2,slice:2,bslice:2},tip:"手撕大片"},
+ {id:"tofu",name:"豆腐",g:"腐",c:"#FBF7EA",qty:"1 盒",vol:.3,z:"late",late:30,fit:{cart:1,butt:1,shank:1,slice:2,bslice:2},tip:"切塊輕輕放"},
+ {id:"enoki",name:"金針菇",g:"針",c:"#F4EBD0",qty:"1 包",vol:.15,z:"late",late:30,fit:{cart:1,butt:1,shank:1,slice:2,bslice:2},tip:"切掉根部撥散"},
+ {id:"goji",name:"枸杞",g:"杞",c:"#D8452B",fg:"#fff",qty:"1 大匙",vol:.01,z:"late",late:30,fit:{cart:2,butt:1,shank:1,slice:0,bslice:0},tip:"沖一下，太早放會發酸"},
+ {id:"greens",name:"青菜",g:"青",c:"#5FAF5F",fg:"#fff",qty:"1 把",vol:.2,z:"end",fit:{cart:1,butt:1,shank:1,slice:2,bslice:2},tip:"茼蒿、小白菜都行"},
+ {id:"vermicelli",name:"冬粉",g:"粉",c:"#ECEFF1",qty:"1 把",vol:.1,z:"end",fit:{cart:1,butt:1,shank:1,slice:2,bslice:2},tip:"先泡軟"},
+ {id:"salt",name:"鹽",g:"鹽",c:"#F4F6F8",qty:"1/2 小匙",z:"bag",fit:{jowl:2,bstir:1},tip:"抹勻"},
+ {id:"pepper",name:"黑胡椒",g:"椒",c:"#3A3A3A",fg:"#fff",qty:"少許",z:"bag",fit:{jowl:2,bstir:2},tip:"現磨最香"},
+ {id:"wine",name:"米酒",g:"酒",c:"#DDEAF2",qty:"1 小匙",z:"bag",fit:{jowl:1,bstir:2},tip:"去腥，不用多"},
+ {id:"oil",name:"香油",g:"油",c:"#E9C85A",qty:"1 小匙",z:"bag",fit:{bstir:2},tip:"肉片才不會在袋子裡黏成一塊"},
+ {id:"starch",name:"太白粉",g:"芡",c:"#F3F3F3",qty:"1 小匙",z:"bag",fit:{bstir:1},tip:"抓一點點，回鍋時比較掛汁"},
+ {id:"koji",name:"鹽麴",g:"麴",c:"#EFE3C2",qty:"1 大匙",z:"bag",fit:{jowl:1},tip:"用了就不要再加鹽"},
+ {id:"miso",name:"味噌",g:"噌",c:"#B9793A",fg:"#fff",qty:"1 大匙",z:"bag",fit:{jowl:1},tip:"抹薄薄一層，煎之前擦掉才不會焦"},
+ {id:"garlic",name:"蒜片",g:"蒜",c:"#F6EED8",qty:"3 瓣",z:"plate",fit:{jowl:2,bstir:2},tip:"切薄片，煎到金黃最香"},
+ {id:"scallion",name:"蔥",g:"蔥",c:"#69B85E",fg:"#fff",qty:"1 支",z:"plate",fit:{jowl:2,bstir:2},tip:"配松阪切蔥花，快炒切段"},
+ {id:"onions",name:"洋蔥絲",g:"洋",c:"#E7D6EE",qty:"半顆",z:"plate",fit:{bstir:2},tip:"先炒軟再下肉片"},
+ {id:"satay",name:"沙茶醬",g:"沙",c:"#8B5A2B",fg:"#fff",qty:"1 大匙",z:"plate",fit:{bstir:2},tip:"先炒香再下肉片"},
+ {id:"oyster",name:"蠔油",g:"蠔",c:"#5B3A26",fg:"#fff",qty:"1 大匙",z:"plate",fit:{bstir:1},tip:"沿鍋邊下，和醬油擇一比較不會太鹹"},
+ {id:"lemon",name:"檸檬",g:"檸",c:"#F2E04A",qty:"半顆",z:"plate",fit:{jowl:2},tip:"吃之前擠"},
+ {id:"chili",name:"七味粉",g:"辣",c:"#D4452C",fg:"#fff",qty:"少許",z:"plate",fit:{jowl:1,bstir:1},tip:"或用辣椒圈"},
+ {id:"lettuce",name:"生菜",g:"生",c:"#A8D88A",qty:"幾片",z:"plate",fit:{jowl:1},tip:"包著肉片吃"}
+];
+var BY={};ING.forEach(function(i){BY[i.id]=i});
+var NO_SLICE={lotus:"蓮藕要久燉才鬆，和快涮的肉片節奏不合",burdock:"牛蒡味道重，會蓋過肉片",jujube:"藥膳的甜味和涮肉片不搭",goji:"藥膳的甜味和涮肉片不搭",yam:"山藥久燉的綿口感，配軟骨或牛腱比較對"};
+var NO={cart:{kimchi:"酸辣味會蓋掉軟骨湯的清甜",douban:"豆瓣的辣鹹會蓋掉軟骨湯的清甜"},
+  shank:{scallop:"干貝的海味和牛肉湯會互搶",kimchi:"泡菜的酸會讓牛腱湯走味"},slice:NO_SLICE,bslice:NO_SLICE};
+var ZONES={
+  slow:[{id:"start",title:"一開始入鍋"},{id:"late",title:"後半段才放"},{id:"end",title:"起鍋前"}],
+  sv:[{id:"bag",title:"一起封袋"},{id:"plate",title:"最後才加"}]
+};
+var DEFAULTS={
+  cart:{water:1500,zones:{start:["radish","corn"],late:[],end:[]}},
+  butt:{water:1400,zones:{start:["tomato","onion","carrot","corn"],late:[],end:[]}},
+  shank:{water:1500,zones:{start:["radish","carrot","tomato","onion"],late:[],end:[]}},
+  slice:{water:1500,zones:{start:["radish","corn","onion","tomato","shiitake"],late:["napa"],end:["greens","vermicelli"]}},
+  bslice:{water:1500,zones:{start:["tomato","onion","radish","corn"],late:["cabbage"],end:["greens","vermicelli"]}},
+  jowl:{water:0,zones:{bag:["salt","pepper"],plate:["garlic","lemon","scallion"]}},
+  bstir:{water:0,zones:{bag:["soy","wine","pepper","oil"],plate:["garlic","onions","scallion"]}}
+};
+function rz(i){return (i.zm&&i.zm[state.meat])||i.z}
+function qt(i){return (i.qm&&i.qm[state.meat])||i.qty}
+var CHECKS={
+  slow:["模式是 SLOW COOK，不是 SOUS VIDE","檔位和時間跟上面的設定一樣，不是 KEEP WARM","螢幕已經在倒數","玻璃蓋蓋正，沒有被食材頂起來","鍋子在耐熱檯面上，四周沒有抹布、塑膠袋、紙盒","電線沒有垂在檯面邊緣，也沒有貼著底座"],
+  sv:["內鍋的水加到 MAX 線下方一點","袋子封好、空氣擠掉，整包泡在水面下","嗶三聲之後才放袋子，而且有再按一次 START","袋子之間不要疊在一起","鍋子在耐熱檯面上，四周淨空"]
+};
+
+/* ---------- 狀態 ---------- */
+var clone=function(o){return JSON.parse(JSON.stringify(o))};
+var state={meat:"cart",heat:"lo",start:"00:00",picks:{}};
+MEAT_ORDER.forEach(function(k){state.picks[k]=clone(DEFAULTS[k])});
+var sim;var lastHint={text:"",warn:false};
+
+function meat(){return MEATS[state.meat]}
+function kindZ(){return meat().kind==="sv"?"sv":"slow"}
+function pick(){return state.picks[state.meat]}
+function target(){var m=meat();
+  if(m.kind==="sv")return{mode:"sv",temp:m.temp,time:m.time};
+  return{mode:"slow",heat:state.heat==="lo"?"LO":"HIGH",time:state.heat==="lo"?m.lo:m.hi}}
+function fmtDur(min){var h=Math.floor(min/60),mm=min%60;return h+":"+(mm<10?"0":"")+mm}
+function durWords(min){var h=Math.floor(min/60),mm=min%60;return (h?h+" 小時":"")+(mm?(h?" ":"")+mm+" 分鐘":"")}
+function startMin(){var p=(state.start||"00:00").split(":");return (+p[0])*60+(+p[1]||0)}
+function clock(min){min=((Math.round(min)%1440)+1440)%1440;var h=Math.floor(min/60),m=min%60;return (h<10?"0":"")+h+":"+(m<10?"0":"")+m}
+function names(ids){return ids.map(function(id){return BY[id].name}).join("、")}
+function zoneOf(id){var z=pick().zones;for(var k in z){if(z[k].indexOf(id)>=0)return k}return null}
+function totalVol(){var m=meat(),p=pick(),v=m.vol+p.water/1000;
+  ["start","late"].forEach(function(z){p.zones[z].forEach(function(id){v+=BY[id].vol||0})});return Math.round(v*20)/20}
+
+/* ---------- 選肉 ---------- */
+function buildMeats(){
+  $("meatList").innerHTML=GROUPS.map(function(g){
+    return '<div class="mgroup"><h3>'+g.title+' <b>'+g.en+'</b><small>'+g.say+'</small></h3><div class="meats">'+g.ids.map(function(k){var m=MEATS[k];
+    return '<label class="meat"><input type="radio" name="meat" id="meat-'+k+'" value="'+k+'"'+(k===state.meat?" checked":"")+'>'+
+      '<span class="g" aria-hidden="true">'+m.glyph+'</span><span class="n">'+m.name+'</span><span class="s">'+m.sub+'</span><span class="how num">'+m.chip+'</span></label>'}).join("")+'</div></div>'}).join("");
+  $("meatList").addEventListener("change",function(e){if(e.target.name==="meat"){state.meat=e.target.value;setHint("",false);resetSim();render();onMeat()}});
+}
+function renderSummary(){var m=meat(),t=target(),s=startMin(),h="";
+  $("heatField").style.display=m.kind==="sv"?"none":"";
+  if(t.mode==="slow"){
+    h='<div><span class="k">面板設定</span><span class="v">SLOW COOK · '+t.heat+' · <span class="num">'+fmtDur(t.time)+'</span></span></div>'+
+      '<div><span class="k">'+(m.kind==="base"?"湯底燉好":"燉好")+'</span><span class="v num">'+clock(s+t.time)+'</span></div>'+
+      '<div><span class="k">自動關機</span><span class="v num">'+clock(s+960)+'</span></div>';
+  }else{
+    h='<div><span class="k">面板設定</span><span class="v">SOUS VIDE · <span class="num">'+t.temp+'°C · '+fmtDur(t.time)+'</span></span></div>'+
+      '<div><span class="k">放入袋子</span><span class="v num">約 '+clock(s+20)+'</span></div>'+
+      '<div><span class="k">可以起鍋</span><span class="v num">約 '+clock(s+20+t.time)+'</span></div>';
+  }
+  $("summary").innerHTML=h;$("meatSay").textContent=m.say;
+  $("targetText").textContent=t.mode==="slow"?"SLOW COOK · "+t.heat+" · "+fmtDur(t.time):"SOUS VIDE · "+t.temp+"°C · "+fmtDur(t.time);
+}
+
+/* ---------- 食材牌 ---------- */
+function tileHTML(i,opts){opts=opts||{};var fit=(i.fit[state.meat]);
+  var label=(opts.inZone||opts.used)?("拿掉"+i.name):("加入"+i.name+"，"+qt(i));
+  return '<button type="button" class="tile'+(opts.dim?" dim":"")+(opts.used?" used":"")+'" data-id="'+i.id+'"'+(opts.inZone?' data-in="1"':"")+' aria-label="'+esc(label)+'" title="'+esc(i.name+" "+qt(i))+'">'+
+    '<span class="face" style="background:'+i.c+';color:'+(i.fg||"#1B2430")+'" aria-hidden="true">'+i.g+'</span><span class="nm">'+i.name+'</span></button>'}
+function zoneWhen(zid){var m=meat(),t=target(),s=startMin();
+  if(m.kind==="sv")return zid==="bag"?"預熱時處理":"約 "+clock(s+20+t.time)+" 之後";
+  if(zid==="start")return clock(s)+" 前";
+  if(zid==="late"){return "起鍋前 30 分鐘到 2 小時"}
+  return clock(s+t.time)+" 之後"}
+function renderZones(){var zt=meat().zt,zs=ZONES[kindZ()].map(function(z,n){return{id:z.id,title:zt?zt[n]:z.title}}),p=pick();
+  $("zones").innerHTML=zs.map(function(z){var ids=p.zones[z.id];
+    return '<div class="zone" data-zone="'+z.id+'"><div class="zh"><span class="zt">'+z.title+'</span><span class="zw num">'+zoneWhen(z.id)+'</span></div>'+
+      '<div class="chips">'+(ids.length?ids.map(function(id){return tileHTML(BY[id],{inZone:true})}).join(""):'<span class="empty">把食材牌拖到這裡</span>')+'</div></div>'}).join("");
+}
+function renderPalette(){var k=state.meat,groups=[[],[],[]];
+  ING.forEach(function(i){if(i.fit[k]===undefined)return;groups[2-i.fit[k]].push(i)});
+  var heads=[["推薦","var(--good)"],["可以搭","var(--warn)"],["不建議","var(--bad)"]];
+  $("palette").innerHTML=groups.map(function(g,n){if(!g.length)return"";
+    return '<div><h3><i style="background:'+heads[n][1]+'"></i>'+heads[n][0]+'</h3><div class="row">'+
+      g.map(function(i){return tileHTML(i,{dim:n===2,used:!!zoneOf(i.id)})}).join("")+'</div></div>'}).join("");
+}
+function setHint(text,warn){lastHint={text:text,warn:!!warn};var el=$("hint");el.textContent=text||defaultHint();el.className="hint"+(warn?" warn":"")}
+function defaultHint(){var m=meat();return m.kind==="sv"?m.hint:"薑 3 片、米酒 1 大匙是固定班底，鹽等起鍋前再加。"}
+function place(id,zid){var i=BY[id],p=pick(),k=state.meat;
+  if(i.fit[k]===undefined||!p.zones[zid])return;
+  for(var z in p.zones){var ix=p.zones[z].indexOf(id);if(ix>=0)p.zones[z].splice(ix,1)}
+  p.zones[zid].push(id);
+  var R=rz(i),msg=i.name+" "+qt(i)+"："+i.tip+"。",warn=false;
+  if(i.fit[k]===0){msg=((NO[k]||{})[id]||(i.name+"和"+meat().name+"不太搭"))+"。還是想放也可以。";warn=true}
+  else if(zid!==R){warn=true;
+    if(R==="late")msg=i.name+"全程燉會太爛，建議起鍋前 "+i.late+" 分鐘再放。";
+    else if(R==="end")msg=i.name+"久煮會糊掉，起鍋前放就好。";
+    else if(R==="start")msg=i.name+"需要時間才會軟、才出味，建議一開始就放。";
+    else if(R==="bag")msg=i.name+"要先和肉一起封袋才入味。";
+    else msg=i.name+"進袋子泡久了味道會悶掉，最後再加。"}
+  if(meat().kind==="sv"){var salty=["salt","koji","miso","soy"].filter(function(s){return p.zones.bag.indexOf(s)>=0});
+    if(salty.length>1){msg="袋子裡有"+names(salty)+"，全加會太鹹，留一種就好。";warn=true}}
+  setHint(msg,warn);render();onAdded()}
+function removeIng(id){var p=pick();for(var z in p.zones){var ix=p.zones[z].indexOf(id);if(ix>=0)p.zones[z].splice(ix,1)}setHint("拿掉了"+BY[id].name+"。",false);render()}
+
+/* ---------- 鍋子 ---------- */
+function token(x,y,g,c,fg,dash){return '<g><circle cx="'+x+'" cy="'+y+'" r="13" fill="'+c+'" stroke="rgba(19,32,43,.45)" stroke-width="1.2"'+(dash?' stroke-dasharray="3 2"':"")+'/>'+
+  '<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+(fg||"#1B2430")+'" style="font-family:var(--display)">'+g+'</text></g>'}
+function renderPot(){var m=meat(),p=pick(),sv=m.kind==="sv";
+  var cav="M44 62 L44 176 Q44 196 64 196 L276 196 Q296 196 296 176 L296 62 Z",top=62,bot=196,H=bot-top;
+  var vol=sv?3.5:totalVol(),r=Math.min(vol/CAP,1.02),ly=bot-H*r;
+  var liquid=sv?"var(--water)":((p.zones.start.indexOf("tomato")>=0||p.zones.start.indexOf("kimchi")>=0)?"#E9A784":"var(--broth)");
+  var yHalf=bot-H*(HALF/CAP),yMax=bot-H*(MAXV/CAP);
+  var s='<svg viewBox="0 0 340 236" role="img" aria-label="'+(sv?"鍋子剖面：水浴裡泡著密封袋":"鍋子剖面：目前約 "+vol.toFixed(1)+" 公升")+'">'+
+    '<defs><clipPath id="cav"><path d="'+cav+'"/></clipPath></defs>'+
+    '<path d="M48 56 Q170 6 292 56 Z" fill="var(--accent-soft)" stroke="var(--steel)" stroke-width="2"/><rect x="154" y="14" width="32" height="12" rx="5" fill="var(--ink)"/>'+
+    '<rect x="18" y="74" width="304" height="146" rx="20" fill="var(--steel)"/><rect x="18" y="74" width="304" height="146" rx="20" fill="none" stroke="var(--ink)" stroke-opacity=".25" stroke-width="1.5"/>'+
+    '<rect x="6" y="104" width="14" height="30" rx="5" fill="var(--ink)"/><rect x="320" y="104" width="14" height="30" rx="5" fill="var(--ink)"/>'+
+    '<rect x="118" y="203" width="104" height="11" rx="4" fill="#0B0D10"/><circle cx="130" cy="208.5" r="2.2" fill="#FF3B30"/>'+
+    '<path d="'+cav+'" fill="var(--surface)"/>'+
+    '<g clip-path="url(#cav)"><rect x="44" y="'+ly.toFixed(1)+'" width="252" height="'+(bot-ly+2).toFixed(1)+'" fill="'+liquid+'"/>';
+  if(sv){
+    s+='<line x1="60" y1="186" x2="280" y2="186" stroke="var(--ink)" stroke-opacity=".5" stroke-width="2"/>'+
+      '<rect x="92" y="122" width="156" height="58" rx="8" fill="rgba(255,255,255,.55)" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1.5"/>'+
+      '<line x1="92" y1="130" x2="248" y2="130" stroke="var(--ink)" stroke-opacity=".4" stroke-width="1" stroke-dasharray="4 3"/>'+
+      token(118,157,m.glyph,m.mc,m.mfg)+token(152,157,m.glyph,m.mc,m.mfg);
+    p.zones.bag.slice(0,2).forEach(function(id,n){var i=BY[id];s+=token(190+n*32,157,i.g,i.c,i.fg)});
+  }else{
+    var toks=[];
+    if(m.kind==="slow"){for(var mi=0;mi<3;mi++)toks.push([m.glyph,m.mc,m.mfg])}
+    p.zones.start.forEach(function(id){var i=BY[id];toks.push([i.g,i.c,i.fg])});
+    p.zones.late.forEach(function(id){var i=BY[id];toks.push([i.g,i.c,i.fg,true])});
+    toks.slice(0,18).forEach(function(t,n){var row=Math.floor(n/6),col=n%6;s+=token(66+col*41.6+(row%2?12:0),180-row*27,t[0],t[1],t[2],t[3])});
+  }
+  s+='</g><path d="'+cav+'" fill="none" stroke="var(--ink)" stroke-opacity=".55" stroke-width="2"/><rect x="34" y="54" width="272" height="9" rx="4.5" fill="var(--ink)"/>';
+  if(!sv){
+    s+='<line x1="44" y1="'+yHalf+'" x2="296" y2="'+yHalf+'" stroke="var(--ink)" stroke-opacity=".6" stroke-dasharray="5 4"/>'+
+      '<text x="290" y="'+(yHalf-4)+'" text-anchor="end" font-size="10.5" fill="var(--ink)" fill-opacity=".8">半鍋 2.8 L</text>'+
+      '<line x1="44" y1="'+yMax+'" x2="296" y2="'+yMax+'" stroke="var(--bad)" stroke-dasharray="5 4"/>'+
+      '<text x="290" y="'+(yMax-4)+'" text-anchor="end" font-size="10.5" fill="var(--bad)">湯的上限，離鍋緣 5 公分</text>';
+  }else{
+    s+='<line x1="44" y1="'+(ly-0.5)+'" x2="296" y2="'+(ly-0.5)+'" stroke="var(--accent)" stroke-dasharray="5 4"/>'+
+      '<text x="290" y="'+(ly-5)+'" text-anchor="end" font-size="10.5" fill="var(--accent)">水加到 MAX 線下方</text>';
+  }
+  s+='</svg>';$("pot").innerHTML=s;
+  var st=$("potStatus"),tx=$("potText");
+  if(sv){st.className="status ok";tx.textContent="水浴 "+m.temp+"°C，袋子要整包泡在水面下";$("waterField").style.display="none"}
+  else{$("waterField").style.display="";$("water").value=p.water;$("waterVal").textContent=p.water;
+    if(vol<HALF){st.className="status warn";tx.textContent="鍋內約 "+vol.toFixed(1)+" L，不到半鍋，容易燉過頭。加水或加料"}
+    else if(vol>MAXV){st.className="status bad";tx.textContent="鍋內約 "+vol.toFixed(1)+" L，太滿了。減一點水或料"}
+    else{st.className="status ok";tx.textContent="鍋內約 "+vol.toFixed(1)+" L，超過半鍋、沒過上限，可以燉"}}
+  var ss=$("stageStatus");ss.setAttribute("data-c",sv?"ok":(vol<HALF?"warn":(vol>MAXV?"bad":"ok")));
+  ss.setAttribute("data-t",sv?"水浴 "+m.temp+"°C":vol.toFixed(1)+" L · "+(vol<HALF?"不到半鍋":(vol>MAXV?"太滿":"可以燉")));caption();
+}
+
+/* ---------- 拖移 ---------- */
+var drag=null,suppressClick=0;
+function zoneAt(x,y){var el=document.elementFromPoint(x,y);return el&&el.closest?el.closest("[data-zone]"):null}
+function overStage(x,y){var el=document.elementFromPoint(x,y);return !!(el&&el.closest&&el.closest("#stage"))}
+function clearOver(){$("stage").classList.remove("over");Array.prototype.forEach.call(document.querySelectorAll(".zone.over"),function(z){z.classList.remove("over")})}
+function beginDrag(){if(!drag||drag.on)return;drag.on=true;
+  var g=drag.el.cloneNode(true);g.classList.add("ghost");g.style.left=drag.x+"px";g.style.top=drag.y+"px";document.body.appendChild(g);drag.ghost=g;drag.el.classList.add("lift");
+  drag.scroller=setInterval(function(){if(!drag)return;var v=drag.y<70?-12:(drag.y>window.innerHeight-70?12:0);if(v)window.scrollBy(0,v)},16)}
+function endDrag(drop){if(!drag)return;clearTimeout(drag.timer);clearInterval(drag.scroller);
+  if(drag.on){suppressClick=Date.now();var z=drop?zoneAt(drag.x,drag.y):null,onStage=drop&&!z&&overStage(drag.x,drag.y);
+    if(drag.ghost)drag.ghost.remove();drag.el.classList.remove("lift");clearOver();
+    var id=drag.id;drag=null;if(z)place(id,z.getAttribute("data-zone"));else if(onStage)place(id,rz(BY[id]));return}
+  drag=null}
+document.addEventListener("pointerdown",function(e){var t=e.target.closest&&e.target.closest(".tile");
+  if(!t||(e.button&&e.button>0))return;
+  drag={el:t,id:t.getAttribute("data-id"),x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,touch:e.pointerType!=="mouse",on:false,pid:e.pointerId};
+  if(drag.touch)drag.timer=setTimeout(beginDrag,230)});
+document.addEventListener("pointermove",function(e){if(!drag||e.pointerId!==drag.pid)return;
+  drag.x=e.clientX;drag.y=e.clientY;var d=Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy);
+  if(!drag.on){if(drag.touch){if(d>12){clearTimeout(drag.timer);drag=null}return}if(d>6)beginDrag();else return}
+  drag.ghost.style.left=drag.x+"px";drag.ghost.style.top=drag.y+"px";clearOver();var z=zoneAt(drag.x,drag.y);if(z)z.classList.add("over");else if(overStage(drag.x,drag.y))$("stage").classList.add("over")});
+document.addEventListener("pointerup",function(e){if(drag&&e.pointerId===drag.pid)endDrag(true)});
+document.addEventListener("pointercancel",function(e){if(drag&&e.pointerId===drag.pid)endDrag(false)});
+document.addEventListener("touchmove",function(e){if(drag&&drag.on)e.preventDefault()},{passive:false});
+document.addEventListener("contextmenu",function(e){if(e.target.closest&&e.target.closest(".tile"))e.preventDefault()});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".tile");if(!t)return;
+  if(Date.now()-suppressClick<400)return;var id=t.getAttribute("data-id");
+  if(t.hasAttribute("data-in")||zoneOf(id))removeIng(id);else place(id,rz(BY[id]))});
+
+/* ---------- 面板模擬 ---------- */
+var SEG={"0":"abcdef","1":"bc","2":"abged","3":"abgcd","4":"fgbc","5":"afgcd","6":"afgecd","7":"abc","8":"abcdefg","9":"abcdfg","-":"g"," ":""};
+var SEGPOS={a:[4,1,14,4],g:[4,18,14,4],d:[4,35,14,4],f:[1,4,4,15],b:[17,4,4,15],e:[1,21,4,15],c:[17,21,4,15]};
+function lcdSVG(str,unit,blinkDigits,blinkColon){var x=0,out="",on="#FF3B30",off="#3A1512";
+  for(var n=0;n<str.length;n++){var ch=str[n];
+    if(ch===":"){out+='<g'+(blinkColon?' class="blink"':"")+'><rect x="'+(x+2)+'" y="11" width="4" height="4" rx="1" fill="'+on+'"/><rect x="'+(x+2)+'" y="25" width="4" height="4" rx="1" fill="'+on+'"/></g>';x+=10;continue}
+    var lit=SEG[ch]||"";out+='<g transform="translate('+x+' 0)">';
+    for(var k in SEGPOS){var q=SEGPOS[k];out+='<rect x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" rx="2" fill="'+(lit.indexOf(k)>=0?on:off)+'"/>'}
+    out+='</g>';x+=28}
+  if(unit){out+='<text x="'+(x+2)+'" y="16" font-size="15" font-weight="700" fill="'+on+'">'+unit+'</text>';x+=30}
+  return '<svg viewBox="-4 -3 '+(x+4)+' 46"><g'+(blinkDigits?' class="blink"':"")+' style="filter:drop-shadow(0 0 3px rgba(255,59,48,.7))">'+out+'</g></svg>'}
+function resetSim(){sim={power:false,mode:"sv",field:"temp",heat:"LO",temp:55,svTime:30,slowTime:120,phase:"idle",ranFrom:null};simLog("");renderSim()}
+function simLog(t){$("simLog").textContent=t}
+function simTime(){return sim.mode==="sv"?sim.svTime:sim.slowTime}
+function coach(){var t=target(),s=sim;
+  if(t.mode==="slow"){
+    if(!s.power)return{i:0,text:s.phase==="off16"?"整個流程走完了。想再練一次就按「重來」。":"按 ON/OFF 開機。",keys:s.phase==="off16"?[]:["kOn"]};
+    if(s.phase==="warm"&&s.ranFrom)return{i:6,text:"時間到了，機器自己轉成 KEEP WARM。再按一次「快轉」看 16 小時後會怎樣。",keys:["ff"]};
+    if(s.phase!=="idle"){var ok=s.mode==="slow"&&s.heat===t.heat&&s.slowTime===t.time&&s.phase==="run";
+      return ok?{i:6,text:"設定完成，開始倒數。可以去睡了。按「快轉」看時間到之後的樣子。",keys:["ff"]}:{i:5,text:"現在跑的設定和目標不一樣。長按 START/CANCEL 取消，再重設。",keys:["kStart"]}}
+    if(s.mode!=="slow")return{i:1,text:"開機預設是 SOUS VIDE。按 MODE 切到 SLOW COOK。",keys:["kMode"]};
+    if(s.heat!==t.heat)return s.field==="heat"?{i:2,text:"按 ▲ 或 ▼，把指示線移到 "+t.heat+"。",keys:["kUp","kDown"]}:{i:2,text:"檔位還不是 "+t.heat+"。按 TEMP/TIME 回到檔位。",keys:["kTT"]};
+    if(s.slowTime!==t.time)return s.field==="time"?{i:4,text:"按 ▲ 或 ▼ 調到 "+fmtDur(t.time)+"。按一下 30 分鐘，長按每次 1 小時。",keys:["kUp","kDown"]}:{i:3,text:"按 TEMP/TIME，換成設定時間。",keys:["kTT"]};
+    return{i:5,text:"按 START 開始。",keys:["kStart"]}}
+  if(!s.power)return{i:0,text:s.phase==="svoff"?"流程走完了。想再練一次就按「重來」。":"內鍋先加溫水到 MAX 線下方，再按 ON/OFF 開機。",keys:s.phase==="svoff"?[]:["kOn"]};
+  if(s.phase==="done")return{i:7,text:"時間到了。取出袋子，長按 START/CANCEL 關閉。",keys:["kStart"]};
+  if(s.phase==="run")return{i:7,text:"開始倒數 "+fmtDur(t.time)+"。按「快轉」看時間到的樣子。",keys:["ff"]};
+  if(s.phase==="ready")return{i:6,text:"水溫到了。放入密封袋，再按一次 START 才會開始倒數。",keys:["kStart"]};
+  if(s.phase==="preheat")return (s.mode==="sv"&&s.temp===t.temp&&s.svTime===t.time)?{i:5,text:"預熱中，等機器嗶三聲。按「快轉」跳到水溫到。",keys:["ff"]}:{i:4,text:"現在跑的設定和目標不一樣。長按 START/CANCEL 取消，再重設。",keys:["kStart"]};
+  if(s.phase!=="idle")return{i:4,text:"長按 START/CANCEL 取消，再重設。",keys:["kStart"]};
+  if(s.mode!=="sv")return{i:0,text:"這次要用舒肥。按 MODE 切回 SOUS VIDE。",keys:["kMode"]};
+  if(s.temp!==t.temp)return s.field==="temp"?{i:1,text:"按 ▲ 或 ▼ 調到 "+t.temp+"°C。",keys:["kUp","kDown"]}:{i:1,text:"溫度還不是 "+t.temp+"°C。按 TEMP/TIME 回到溫度。",keys:["kTT"]};
+  if(s.svTime!==t.time)return s.field==="time"?{i:3,text:"按 ▲ 或 ▼ 調到 "+fmtDur(t.time)+"。按一下 10 分鐘，長按每次 1 小時。",keys:["kUp","kDown"]}:{i:2,text:"按 TEMP/TIME，換成設定時間。",keys:["kTT"]};
+  return{i:4,text:"按 START 開始預熱。",keys:["kStart"]}}
+function stepLabels(){var t=target();
+  return t.mode==="slow"?["按 ON/OFF 開機","按 MODE 切到 SLOW COOK","用 ▲▼ 選 "+t.heat,"按 TEMP/TIME","用 ▲▼ 調到 "+fmtDur(t.time),"按 START，開始倒數"]:
+    ["按 ON/OFF 開機（預設就是 SOUS VIDE）","用 ▲▼ 調到 "+t.temp+"°C","按 TEMP/TIME","用 ▲▼ 調到 "+fmtDur(t.time),"按 START 預熱","等嗶三聲","放入密封袋，再按一次 START"]}
+function renderSim(){var s=sim,c=coach();
+  Array.prototype.forEach.call($("modeLeds").children,function(el){var on=s.power&&el.getAttribute("data-m")===s.mode;el.className=on?("on"+(s.phase==="preheat"?" blink":"")):""});
+  Array.prototype.forEach.call($("heatLeds").children,function(el){var h=el.getAttribute("data-h");
+    var on=s.power&&s.mode==="slow"&&((s.phase==="warm"&&h==="WARM")||(s.phase!=="warm"&&h===s.heat));
+    el.className=on?("on"+(s.phase==="idle"&&s.field==="heat"?" blink":"")):""});
+  var html;
+  if(!s.power)html=lcdSVG(" :  ","",false,false).replace(/#FF3B30/g,"#3A1512");
+  else if(s.phase==="warm"||s.phase==="done")html=lcdSVG("0:00","",false,true);
+  else if(s.mode==="sv"&&(s.phase==="preheat"||s.phase==="ready"||(s.phase==="idle"&&s.field==="temp")))html=lcdSVG(String(s.temp),"°C",s.phase==="idle",false);
+  else html=lcdSVG(fmtDur(simTime()),"",s.phase==="idle"&&s.field==="time",s.phase==="run");
+  $("lcd").innerHTML=html;
+  ["kOn","kMode","kTT","kDown","kUp","kStart","ff"].forEach(function(id){$(id).classList.toggle("next",c.keys.indexOf(id)>=0)});
+  $("kStart").classList.toggle("lit",s.power);$("kStart").classList.toggle("blink",s.phase==="ready");
+  $("coach").textContent=c.text;
+  var ff=$("ff"),lab="快轉";
+  if(s.phase==="preheat")lab="快轉：水溫到了";else if(s.phase==="run")lab="快轉：時間到";else if(s.phase==="warm"&&s.ranFrom)lab="快轉：滿 16 小時";
+  ff.textContent=lab;ff.disabled=!(s.phase==="preheat"||s.phase==="run"||(s.phase==="warm"&&s.ranFrom));
+  var labs=stepLabels();
+  $("stepList").innerHTML=labs.map(function(l,n){return '<li class="'+(c.i>n?"done":(c.i===n?"now":""))+'">'+esc(l)+'</li>'}).join("");
+  if(S3)S3.panel();caption();
+}
+function adjust(dir,big){var s=sim;if(!s.power)return;
+  if(s.phase!=="idle"){simLog("運轉中不能直接改。長按 START/CANCEL 取消後再設。");return}
+  if(s.mode==="slow"){
+    if(s.field==="heat"){var hs=["LO","HIGH","WARM"],n=(hs.indexOf(s.heat)+(dir>0?1:2))%3;s.heat=hs[n];simLog("指示線移到 "+(s.heat==="WARM"?"KEEP WARM":s.heat)+"。")}
+    else{s.slowTime=Math.max(30,Math.min(960,s.slowTime+dir*(big?60:30)));simLog("時間 "+fmtDur(s.slowTime)+"。")}
+  }else{
+    if(s.field==="temp"){s.temp=Math.max(40,Math.min(99,s.temp+dir*(big?5:1)));simLog("溫度 "+s.temp+"°C。")}
+    else{s.svTime=Math.max(10,Math.min(4320,s.svTime+dir*(big?60:10)));simLog("時間 "+fmtDur(s.svTime)+"。")}}
+  renderSim()}
+function pressStart(long){var s=sim;if(!s.power)return;
+  if(long){if(s.phase==="idle")return;var wasDone=s.phase==="done";s.phase="idle";s.ranFrom=null;
+    if(wasDone){s.power=false;s.phase="svoff";simLog("已關閉。肉取出後擦乾，下鍋煎香。")}else simLog("已取消，可以重新設定。");renderSim();return}
+  if(s.phase==="ready"){s.phase="run";simLog("嗶。開始倒數 "+fmtDur(s.svTime)+"。");renderSim();return}
+  if(s.phase!=="idle"){simLog("要取消或改設定，請長按 START/CANCEL。");return}
+  if(s.mode==="slow"){if(s.heat==="WARM"){s.phase="warm";s.ranFrom=null;simLog("KEEP WARM 開始正數計時。這一檔只能保溫，不能煮。")}
+    else{s.phase="run";s.ranFrom=s.heat;simLog("嗶。"+s.heat+" 開始倒數 "+fmtDur(s.slowTime)+"。")}}
+  else{s.phase="preheat";simLog("開始加熱水。SOUS VIDE 燈閃爍，代表還沒到 "+s.temp+"°C。")}
+  renderSim()}
+function wireSim(){
+  $("kOn").addEventListener("click",function(){var was=sim.power;resetSim();if(!was){sim.power=true;simLog("開機。預設模式是 SOUS VIDE。");renderSim()}else simLog("已關機。")});
+  $("kMode").addEventListener("click",function(){var s=sim;if(!s.power)return;if(s.phase!=="idle"){simLog("運轉中不能換模式。長按 START/CANCEL 取消。");return}
+    s.mode=s.mode==="sv"?"slow":"sv";s.field=s.mode==="sv"?"temp":"heat";simLog("模式："+(s.mode==="sv"?"SOUS VIDE":"SLOW COOK")+"。");renderSim()});
+  $("kTT").addEventListener("click",function(){var s=sim;if(!s.power)return;
+    if(s.phase!=="idle"){simLog(s.mode==="sv"?"舒肥運轉中按 TEMP/TIME 可以查看水溫。":"運轉中不能改。長按 START/CANCEL 取消。");return}
+    if(s.mode==="slow"){if(s.field==="heat"&&s.heat==="WARM"){simLog("KEEP WARM 不能設定時間。");return}s.field=s.field==="heat"?"time":"heat"}
+    else s.field=s.field==="temp"?"time":"temp";
+    simLog(s.field==="time"?"現在調的是時間。":(s.mode==="sv"?"現在調的是溫度。":"現在調的是檔位。"));renderSim()});
+  [["kUp",1],["kDown",-1]].forEach(function(p){var el=$(p[0]),t=null,iv=null,held=false;
+    var stop=function(){clearTimeout(t);clearInterval(iv);t=iv=null};
+    el.addEventListener("pointerdown",function(){held=false;stop();t=setTimeout(function(){held=true;adjust(p[1],true);iv=setInterval(function(){adjust(p[1],true)},420)},480)});
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){el.addEventListener(ev,stop)});
+    el.addEventListener("click",function(){if(held){held=false;return}adjust(p[1],false)})});
+  (function(){var el=$("kStart"),t=null,held=false;var stop=function(){clearTimeout(t);t=null};
+    el.addEventListener("pointerdown",function(){held=false;stop();t=setTimeout(function(){held=true;pressStart(true)},650)});
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){el.addEventListener(ev,stop)});
+    el.addEventListener("click",function(){if(held){held=false;return}pressStart(false)})})();
+  $("ff").addEventListener("click",function(){var s=sim;
+    if(s.phase==="preheat"){s.phase="ready";simLog("嗶、嗶、嗶。水溫到了，START 鍵閃爍。")}
+    else if(s.phase==="run"&&s.mode==="slow"){s.phase="warm";simLog("時間到。自動轉 KEEP WARM，螢幕改成正數計時。")}
+    else if(s.phase==="run"){s.phase="done";simLog("嗶聲。螢幕改成正數計時，告訴你已經超過多久。")}
+    else if(s.phase==="warm"){resetSim();sim.phase="off16";simLog("烹煮加保溫滿 16 小時，機器自動關機。");renderSim();return}
+    renderSim()});
+  $("simReset").addEventListener("click",function(){resetSim()});
+}
+
+/* ---------- 做法時間表 ---------- */
+/* ---------- 食材特性與前處理 ---------- */
+var INFO={
+ radish:["耐煮，會吸湯也會釋出甜味，是清湯的底。切太小或煮過頭會化掉。","皮削厚一點，皮下那層帶辛辣和澀味。切 5 公分滾刀大塊"],
+ corn:["非常耐煮。甜味大半來自玉米芯，連芯一起燉湯才甜。","剝掉外葉和鬚，洗淨後切 3–4 公分小段"],
+ carrot:["耐煮，帶甜味和一點土味。放多了湯會偏甜。","削皮，切滾刀塊"],
+ tomato:["久燉會化開，給湯酸味和鮮味，湯色轉紅。","去蒂切塊。先用少許油炒到出汁再入鍋，香氣更足"],
+ onion:["久燉幾乎會融化，讓湯變甜、變厚。","去皮切大塊。先炒到邊緣微焦，甜味更明顯"],
+ potato:["澱粉會讓湯變濃。低溫燉 7–8 小時邊角會鬆散。","削皮切大塊，泡水 5 分鐘洗掉表面澱粉。發芽或變綠的不要用"],
+ soy:["給湯鹹味、醬香和顏色，是紅燒的底。","不用處理。加了醬油，鹽就先不要放"],
+ douban:["鹹、辣、帶發酵香，會主導整鍋的味道。","先用少許油炒出紅油再入鍋更香。鹽要減量"],
+ spice:["八角、花椒、桂皮這類香料，泡越久味道越重。","沖一下直接放。燉好就撈掉，泡過夜會發苦"],
+ lotus:["很耐煮，燉久口感從脆轉成鬆綿。切開後容易氧化變黑。","削皮切 1 公分厚片，泡在水裡（可加幾滴醋）到下鍋前"],
+ burdock:["香氣重、帶土香，纖維多很耐煮。切開後變色很快。","用刀背刮掉薄皮就好，不用削。斜切厚片，泡水防變色"],
+ shiitake:["鮮味很強，和肉一起燉鮮味會相乘。","冷水泡 30–60 分鐘到軟，去蒂。泡香菇的水濾掉沙之後可以當湯用"],
+ scallop:["鮮味強、帶甜，能讓清湯多一層味道。","沖洗後冷水泡 20 分鐘，連水一起下"],
+ jujube:["帶甜味，放多了湯會偏甜。","沖洗後用刀劃一道，甜味才出得來"],
+ kimchi:["酸、辣、鹹，會主導整鍋的味道。","連汁一起下。鹽要減量"],
+ wintermelon:["含水量高，煮久會變透明、軟爛。","去皮去籽，切大塊"],
+ yam:["澱粉質，久燉會化開讓湯變稠。黏液碰到皮膚會癢。","戴手套削皮，切大塊，泡水防變色"],
+ napa:["出水多、帶甜，煮久會很軟。","一片片剝開洗淨，梗和葉分開切大片"],
+ cabbage:["帶甜味，久煮會變黃變軟、出現悶味。","手撕大片，洗淨瀝乾"],
+ tofu:["會吸湯，久煮會出現孔洞、口感變老。","切塊。板豆腐先泡淡鹽水 10 分鐘比較不容易碎"],
+ enoki:["很快就熟，久煮會變韌、塞牙。","切掉根部 2–3 公分，撥散，快速沖洗"],
+ goji:["帶甜味，煮太久會破掉、發酸。","沖一下就好，不用泡"],
+ greens:["幾分鐘就熟，久煮會變黃。","洗淨切段，梗和葉分開，梗先下"],
+ vermicelli:["很會吸湯，放太久會把湯吸乾、糊掉。","冷水泡 10 分鐘到軟，剪短"],
+ salt:["提前抹鹽能讓肉保水、入味。","用量約肉重的 0.8–1%，兩面抹勻"],
+ pepper:["低溫泡著香氣出不太來，煎的時候才香。","現磨。留一半出袋後、下鍋煎之前再撒"],
+ wine:["去腥。袋子裡酒精散不掉，放多會有酒味。","1 小匙就夠"],
+ oil:["讓肉片不會在袋子裡黏成一塊，回鍋也比較好炒散。","醃料抓勻之後最後才拌入"],
+ starch:["在肉表面形成薄膜，回鍋時掛汁、口感滑。","和醃料一起抓到看不見粉"],
+ koji:["含酵素，能讓肉變軟、帶甘味。本身就有鹹度。","抹薄薄一層，能先醃 30 分鐘更好。用了就不要再加鹽"],
+ miso:["鹹、鮮、帶發酵香。含糖，下鍋煎很容易焦。","抹薄層。出袋後把表面的味噌擦掉再煎"],
+ garlic:["生的辛辣，煎過會轉成甜香。","切薄片，冷油小火煎到金黃就撈起"],
+ scallion:["提香、解膩。","配松阪切蔥花；快炒切 3 公分段，蔥白先下"],
+ onions:["炒軟後帶甜，能墊住牛肉的味道。","逆紋切絲，先炒到半透明再下肉片"],
+ satay:["鹹香濃郁。成分含扁魚和蝦米，對海鮮過敏要避開。","先用油炒香再下肉片"],
+ oyster:["鹹、鮮、微甜，讓醬汁有光澤。","最後沿鍋邊下。和醬油擇一，才不會太鹹"],
+ lemon:["酸味能解松阪豬的油膩。","吃之前才擠，太早擠肉會變白變柴"],
+ chili:["提味、帶一點辣。","吃之前撒"],
+ lettuce:["清脆，包著肉片吃比較不膩。","洗淨後泡冰水 5 分鐘，瀝乾"]
+};
+var MINFO={
+ cart:["帶肉的軟骨，膠原蛋白多。短時間煮是脆的，長時間燉才會軟糯，湯也會帶膠質。","完全退冰。另外拿鍋子，冷水下鍋加 2 片薑、1 大匙米酒，煮滾後再煮 3 分鐘，撈起用冷水把骨縫裡的血塊沖掉"],
+ butt:["豬肩胛部位，油花和筋膜多，久燉也不柴。","切 3–4 公分塊。冷水下鍋汆燙 3 分鐘撈起沖淨；或者擦乾後煎到四面上色再燉，湯會更香"],
+ shank:["腱子中間最完整的一條，筋多、切面有花紋。要燉到筋化開才會嫩。","整條不要切。冷水下鍋加薑片、米酒，煮滾後再煮 5 分鐘去血水，撈起沖淨"],
+ slice:["薄片，幾十秒就熟，煮久會柴。","冷藏退冰到可以一片片分開就好，不用洗"],
+ bslice:["比豬肉片更快熟，煮過頭會又老又澀。","冷藏退冰到可以分開。下鍋前用紙巾吸掉血水，湯比較不會濁"],
+ jowl:["豬頸肉，每頭豬只有兩小片。油花細、口感脆彈，久煮脆度就沒了。","修掉邊緣的厚筋膜，用紙巾擦乾"],
+ bstir:["多半取自牛肩或牛臀，偏瘦、纖維明顯，炒過頭會老。","買回來如果還沒切，要逆紋切片。醃料抓到被肉吸收，不要有多餘的汁"]
+};
+function chosen(){var m=meat(),p=pick(),sv=m.kind==="sv",zs=ZONES[kindZ()],zt=m.zt,out=[];
+  zs.forEach(function(z,n){p.zones[z.id].forEach(function(id){out.push({id:id,when:zt?zt[n]:z.title})})});return out}
+function renderInfo(){var m=meat(),mi=MINFO[state.meat],h='<article class="card icard"><span class="face" style="background:'+(m.mc||"#F4D9C9")+';color:'+(m.mfg||"#1B2430")+'" aria-hidden="true">'+m.glyph+'</span>'+
+    '<div class="ih"><b>'+m.name+'</b><span class="qty">'+m.sub+'</span><span class="when">主餐</span></div><dl><dt>特性</dt><dd>'+esc(mi[0])+'</dd><dt>前處理</dt><dd>'+esc(mi[1])+'。</dd></dl></article>';
+  chosen().forEach(function(c){var i=BY[c.id],f=INFO[c.id];if(!f)return;
+    h+='<article class="card icard"><span class="face" style="background:'+i.c+';color:'+(i.fg||"#1B2430")+'" aria-hidden="true">'+i.g+'</span>'+
+      '<div class="ih"><b>'+i.name+'</b><span class="qty">'+esc(qt(i))+'</span><span class="when">'+esc(c.when)+'</span></div><dl><dt>特性</dt><dd>'+esc(f[0])+'</dd><dt>前處理</dt><dd>'+esc(f[1])+'。</dd></dl></article>'});
+  $("infoList").innerHTML=h}
+
+/* ---------- 依目前的組合給優化建議 ---------- */
+function tipsFor(){var m=meat(),p=pick(),t=target(),k=state.meat,T=[],has=function(z,id){return(p.zones[z]||[]).indexOf(id)>=0},
+    plus=function(x){T.push(["plus","加分",x])},warn=function(x){T.push(["warn","注意",x])};
+  if(m.kind==="sv"){var bag=p.zones.bag,salty=["salt","koji","miso","soy"].filter(function(x){return bag.indexOf(x)>=0});
+    if(salty.length>1)warn("袋子裡同時有"+names(salty)+"，會太鹹。留一種就好。");
+    if(!salty.length)warn("袋子裡沒有鹹味來源。至少抹一點鹽，肉才會入味、保水。");
+    if(k==="jowl"){
+      plus("出袋後一定要用紙巾把表面擦到全乾，鍋子燒到冒煙再下，每面 30–60 秒。表面有水就煎不出焦香。");
+      if(has("bag","pepper"))plus("黑胡椒留一半到下鍋煎之前才撒，香氣比全部封進袋子裡明顯。");
+      if(has("bag","miso"))warn("味噌含糖很容易焦。出袋後把表面擦掉再煎，火也要收一點。");
+      if(!has("plate","lemon"))plus("加半顆檸檬，吃之前擠，酸味能解松阪的油膩。");
+      plus("切的時候和肉的紋路垂直、斜著下刀切薄片，口感最脆。")}
+    else{
+      if(!has("bag","oil"))warn("加 1 小匙香油。沒有油，肉片在袋子裡會黏成一整塊，回鍋炒不散。");
+      if(!has("bag","starch"))plus("想要更滑嫩，醃的時候加 1 小匙太白粉，回鍋時也比較掛汁。");
+      var sauce=["soy","satay","oyster"].filter(function(x){return has("bag",x)||has("plate",x)});
+      if(sauce.length>2)warn(names(sauce)+"三樣都有鹹味，全加會太鹹。醬油減半，或沙茶和蠔油擇一。");
+      plus("肉片要攤平、不要重疊太多再封袋，受熱才會均勻。");
+      plus("回鍋只是上色和裹醬，20–30 秒就起鍋。肉已經熟了，再炒就老。")}
+    return T}
+  var st=p.zones.start,late=p.zones.late,end=p.zones.end,all=st.concat(late),vol=totalVol(),sh=Math.floor(startMin()/60),overnight=state.heat==="lo"&&(sh>=20||sh<=3);
+  if(vol<HALF)warn("鍋內只有約 "+vol.toFixed(1)+" 公升，不到半鍋，溫度會升太快、容易燉過頭。加水或加料到 2.8 公升以上。");
+  if(vol>MAXV)warn("鍋內約 "+vol.toFixed(1)+" 公升，超過上限。湯類要離鍋緣 5 公分，減一點水或料。");
+  var early=["napa","cabbage","tofu","enoki","goji","greens","vermicelli","yam","wintermelon"].filter(function(x){return has("start",x)});
+  if(early.length)warn(names(early)+"放在「一開始入鍋」會煮到爛掉。拖到「後半段」或「起鍋前」。");
+  if(has("start","potato")&&t.time>=420)warn("馬鈴薯燉 "+fmtDur(t.time)+" 邊角會鬆散、湯會變濁。切更大塊，或改到後半段才放。");
+  var salty2=["soy","douban","kimchi"].filter(function(x){return all.indexOf(x)>=0});
+  if(salty2.length)warn(names(salty2)+"已經有鹹味，起鍋前先試喝，鹽不夠再補。");
+  var sweet=["corn","carrot","onion","jujube","goji","napa","cabbage"].filter(function(x){return all.indexOf(x)>=0});
+  if(sweet.length>=4)warn("甜味來源偏多（"+names(sweet)+"），湯會偏甜。拿掉一樣，或加白蘿蔔、番茄來平衡。");
+  var umami=["shiitake","scallop","tomato","kimchi","soy"].some(function(x){return all.indexOf(x)>=0});
+  if(!umami)plus("加幾朵乾香菇或一顆番茄。它們的鮮味和肉的鮮味會相乘，湯頭會明顯變厚。");
+  if(has("start","shiitake"))plus("泡香菇的水濾掉沙之後倒進鍋裡，鮮味不要浪費。熱水要扣掉同樣的量。");
+  if(late.length&&overnight)warn(names(late)+"排在後半段，但你是睡前放。半夜不用起來：起床後再放，重設 HIGH 多燉一下（做法裡有寫時間）。");
+  if(k==="cart"){plus("想要湯清：軟骨汆燙後用冷水沖乾淨，入鍋後全程不開蓋、不攪動。");
+    if(all.indexOf("radish")<0&&all.indexOf("corn")<0)plus("軟骨湯的經典搭配是白蘿蔔和玉米，一個給清甜、一個給香甜。")}
+  if(k==="butt"){plus("肉塊擦乾後先煎到四面上色再入鍋，湯會多一層焦香，顏色也比較深。");
+    if(all.indexOf("tomato")>=0||all.indexOf("onion")>=0)plus("番茄、洋蔥用煎肉逼出來的油先炒過再下鍋，酸甜味更集中。")}
+  if(k==="shank"){var red=all.indexOf("soy")>=0||all.indexOf("douban")>=0;
+    if(red)plus("紅燒口味再加 1 小匙冰糖，能把醬油和豆瓣的鹹辣收圓。");
+    else if(all.indexOf("tomato")<0&&all.indexOf("onion")<0)plus("清燉牛腱容易有腥味。加 1 顆番茄和半顆洋蔥，或 2 支蔥、多 2 片薑。");
+    plus("燉好之後讓牛腱泡在湯裡放涼再切。趁熱切容易散，放涼後切面完整、也更入味。")}
+  if(m.kind==="base"){plus("肉片分 2–3 次下，一次只放幾片。一口氣全倒進去湯會降溫，肉會變成用泡的。");
+    if(k==="bslice")plus("牛肉片變色就撈，在鍋裡多待一分鐘就老了。")}
+  if(!T.length)plus("這個組合沒有需要調整的地方。");
+  return T}
+function renderTips(){$("tipList").innerHTML=tipsFor().map(function(x){return '<li><span class="tag '+x[0]+'">'+x[1]+'</span><span>'+esc(x[2])+'</span></li>'}).join("")}
+
+/* ---------- 做法與時間 ---------- */
+function saltLine(st,water){var salty=["kimchi","soy","douban"].filter(function(x){return st.indexOf(x)>=0});
+  if(salty.length)return names(salty)+"已經有鹹味，先試喝，不夠再一點一點補鹽。";
+  var g=Math.round(water*.007),tsp=Math.round(g/5.5*2)/2;return"鹽約 "+g+" 克（"+tsp+" 小匙）。先加七成，試過味道再補，最後撒一點白胡椒粉。"}
+function faceOf(id){var i=BY[id];return{g:i.g,c:i.c,fg:i.fg,n:i.name}}
+function meatFace(){var m=meat();return{g:m.glyph,c:m.mc||"#F4D9C9",fg:m.mfg,n:m.name}}
+function mf(f){return '<span class="face mf" style="background:'+f.c+';color:'+(f.fg||"#1B2430")+'" title="'+esc(f.n)+'" aria-hidden="true">'+f.g+'</span>'}
+function ptiles(a){return '<div class="ptiles">'+a.map(function(f){return '<span class="ptile"><span class="face" style="background:'+f.c+';color:'+(f.fg||"#1B2430")+'" aria-hidden="true">'+f.g+'</span><span class="nm">'+esc(f.n)+'</span></span>'}).join("")+'</div>'}
+function renderTimeline(M){var total=0;M.phases.forEach(function(q){total+=q.min});var pct=function(x){return(x/total*100).toFixed(2)},x=0,h="";
+  var mk=M.marks.filter(function(k){return k.faces.length}),n=mk.length;
+  mk.forEach(function(k,i){var shown=k.faces.slice(0,8),more=k.faces.length-shown.length,right=k.anchor==="right"||k.at/total>.6;
+    h+='<div class="tlm'+(right?" r":"")+'" style="top:'+(i*26)+'px;height:'+((n-i)*26+2)+'px;'+(right?"right:"+pct(total-k.at):"left:"+pct(k.at))+'%" aria-label="'+esc(k.label+"："+k.faces.map(function(f){return f.n}).join("、"))+'">'+shown.map(mf).join("")+(more>0?'<span class="more">+'+more+'</span>':"")+'</div>'});
+  $("tlWrap").style.paddingTop=(n*26+4)+"px";
+  h+='<div class="tlbar">'+M.phases.map(function(q){return '<span class="tseg '+q.cls+'" style="flex:'+q.min+'" title="'+esc(q.name+" "+durWords(q.min))+'">'+(q.min/total>.26?esc(q.inside):(q.min/total>.12?esc(q.short||""):""))+'</span>'}).join("")+'</div>';
+  M.ticks.forEach(function(k){h+='<span class="tlk'+(k.pos==="mid"?" mid":(k.pos==="end"?" end":""))+'" style="'+(k.pos==="end"?"right:0":"left:"+pct(k.at)+"%")+'">'+esc(k.t)+'</span>'});
+  $("tlWrap").innerHTML=h;
+  $("tlLegend").innerHTML=M.phases.map(function(q){return '<li><i class="sw '+q.cls+'"></i>'+esc(q.name)+" "+esc(q.note||durWords(q.min))+'</li>'}).join("")}
+function renderComp(){var m=meat(),p=pick(),card=$("compCard");if(m.kind==="sv"){card.style.display="none";return}card.style.display="";
+  var rows=[{f:meatFace(),v:m.vol,x:m.kind==="base"?"（最後才涮）":""}];p.zones.start.concat(p.zones.late).forEach(function(id){if(BY[id].vol)rows.push({f:faceOf(id),v:BY[id].vol,x:""})});
+  rows.push({f:{g:"水",c:"#CFE6F5",n:"熱水"},v:p.water/1000,x:""});
+  var mx=0;rows.forEach(function(r){mx=Math.max(mx,r.v)});
+  $("compBars").innerHTML=rows.map(function(r){return mf(r.f)+'<span>'+esc(r.f.n+r.x)+'</span><span class="track"><span class="bar" style="width:'+(r.v/mx*100).toFixed(1)+'%" title="'+esc(r.f.n+" 約 "+r.v.toFixed(2)+" 公升")+'"></span></span><span class="val">'+(r.v<.1?r.v.toFixed(2):r.v.toFixed(1))+' L</span>'}).join("");
+  var vol=totalVol(),st=vol<HALF?["warn","不到半鍋"]:(vol>MAXV?["warn","超過上限"]:["plus","在範圍內"]);
+  $("compTotal").innerHTML='<span>合計約</span><b class="num">'+vol.toFixed(1)+' L</b><span class="tag '+st[0]+'">'+(st[0]==="plus"?"✓ ":"! ")+st[1]+'</span><span class="note">半鍋 2.8 L，上限約 3.7 L</span>'}
+var MUST={cart:"汆燙 3 分鐘，沖掉血塊",butt:"汆燙 3 分鐘，沖淨",shank:"整條汆燙 5 分鐘，沖淨",slice:"退冰到能分開，不用洗",bslice:"退冰，紙巾吸掉血水",jowl:"修掉厚筋膜，擦乾",bstir:"逆紋切片，醃料抓勻",
+ radish:"削厚皮，切大塊",corn:"去葉和鬚，切段",carrot:"削皮，切滾刀塊",tomato:"去蒂切塊",onion:"去皮切大塊",potato:"削皮切大塊，泡水",soy:"直接加，鹽先不放",douban:"直接加，鹽減量",spice:"沖一下，燉好撈掉",
+ lotus:"削皮切厚片，泡水",burdock:"刮皮斜切，泡水",shiitake:"冷水泡軟，去蒂",scallop:"沖洗，泡 20 分鐘",jujube:"沖洗，劃一刀",kimchi:"連汁下，鹽減量",wintermelon:"去皮去籽，切大塊",yam:"戴手套削皮，切塊泡水",
+ napa:"洗淨，切大片",cabbage:"手撕大片，洗淨",tofu:"切塊",enoki:"切掉根部，撥散",goji:"沖一下",greens:"洗淨切段",vermicelli:"泡軟，剪短",
+ salt:"肉重的 0.8–1%，抹勻",pepper:"現磨，留一半煎前撒",wine:"1 小匙就夠",oil:"醃料抓勻後才拌入",starch:"抓到看不見粉",koji:"抹薄層，不再加鹽",miso:"抹薄層，煎前擦掉",
+ garlic:"切片，小火煎金黃",scallion:"切蔥花或切段",onions:"逆紋切絲，先炒軟",satay:"先用油炒香",oyster:"最後沿鍋邊下",lemon:"吃之前才擠",chili:"吃之前撒",lettuce:"洗淨，泡冰水瀝乾"};
+function renderFlow(){var m=meat(),p=pick(),t=target(),s=startMin(),N=[];
+  var nd=function(time,title,o){o=o||{};o.time=time;o.title=title;N.push(o)};
+  var it=function(id){return{f:faceOf(id),a:MUST[id]||""}},mt=function(){return{f:meatFace(),a:MUST[state.meat]||""}};
+  if(m.kind==="sv"){var bag=p.zones.bag,plate=p.zones.plate;
+    nd(clock(s),"加水、預熱",{mach:1,lcd:"SOUS VIDE · "+t.temp+"°C · "+fmtDur(t.time),must:"溫水加到 MAX 線下方，放舒肥架、蓋上蓋，按 START。"});
+    nd("預熱時","處理、封袋",{items:[mt()].concat(bag.map(it)),must:"袋口留一角，壓進水裡把空氣擠掉再封口。"});
+    nd("約 "+clock(s+20),"嗶三聲，放入袋子",{mach:1,must:"整包泡在水面下。再按一次 START 才開始倒數。"});
+    if(plate.length)nd("等的時候","準備配料",{items:plate.map(it)});
+    nd("約 "+clock(s+20+t.time),m.after[0],{mach:1});
+    nd("上桌","盛盤",{must:plate.length?m.serveWith.replace("{plate}",names(plate)):m.serveNone});
+  }else{
+    var st=p.zones.start,late=p.zones.late,end=p.zones.end,sh=Math.floor(s/60),overnight=state.heat==="lo"&&(sh>=20||sh<=3),isBase=m.kind==="base";
+    nd(clock(s-10),"處理好，入鍋",{items:(isBase?[]:[mt()]).concat(st.map(it)),extra:"＋ 薑 3 片、米酒 1 大匙、熱水 "+p.water+" ml",must:"蓋好玻璃蓋。"+(isBase?"肉片先冰著，還不要放。":"")});
+    nd(clock(s),"設定面板，按 START",{mach:1,lcd:"SLOW COOK · "+t.heat+" · "+fmtDur(t.time),must:"中途不要開蓋。"});
+    var maxLate=0;late.forEach(function(id){maxLate=Math.max(maxLate,BY[id].late)});
+    if(late.length&&!overnight){var groups={};late.forEach(function(id){var k=Math.min(BY[id].late,t.time);(groups[k]=groups[k]||[]).push(id)});
+      Object.keys(groups).map(Number).sort(function(a,b){return b-a}).forEach(function(k){nd(clock(s+t.time-k),"後半段放入",{items:groups[k].map(it),must:"放完馬上蓋回去。"})})}
+    nd(clock(s+t.time),(isBase?"湯底好了":"燉好了")+"，自動保溫",{mach:1,soft:"KEEP WARM，最晚到 "+clock(s+960)});
+    if(late.length&&overnight){var re=Math.max(30,Math.ceil(maxLate/30)*30);
+      nd("起床後","放入，再燉 "+durWords(re),{items:late.map(it),lcd:"SLOW COOK · HIGH · "+fmtDur(re),must:"這些料過夜會太爛，所以留到早上。"})}
+    if(isBase)nd("要喝之前","把湯燒熱，涮肉片",{items:[mt()],lcd:"SLOW COOK · HIGH · 0:30",must:m.swish.split("。")[0]+"。"});
+    if(end.length)nd("起鍋前","最後放入",{items:end.map(it),must:"蓋上燜 5–10 分鐘。"});
+    nd("上桌","調味",{must:saltLine(st,p.water)});
+  }
+  $("flowList").innerHTML=N.map(function(n){return '<li class="fnode'+(n.mach?" mach":"")+'"><div class="fh"><span class="ft">'+esc(n.time)+'</span><h3>'+esc(n.title)+'</h3></div>'+
+    (n.items&&n.items.length?'<ul class="frows">'+n.items.map(function(x){return '<li>'+mf(x.f)+'<b>'+esc(x.f.n)+'</b><span class="ar" aria-hidden="true">→</span><span>'+esc(x.a)+'</span></li>'}).join("")+'</ul>':"")+
+    (n.extra?'<p class="fx">'+esc(n.extra)+'</p>':"")+(n.lcd?'<span class="lcdchip">'+esc(n.lcd)+'</span>':"")+(n.soft?'<span class="softchip">'+esc(n.soft)+'</span>':"")+(n.must?'<p class="fmust">'+esc(n.must)+'</p>':"")+'</li>'}).join("")}
+function setMode(v,save){var flow=v==="flow";document.body.classList.toggle("flowmode",flow);$("h-plan").textContent=flow?"食材流程圖":"做法與時間";
+  $("modeNote").textContent=flow?"只留一張流程圖：每樣料要做的處理，和什麼時候下鍋。":"完整步驟、時間分配、食材特性和這一鍋的調整建議都會顯示。";
+  if(save)try{localStorage.setItem("sc-rmode",v)}catch(e){}}
+function wireMode(){["rmFull","rmFlow"].forEach(function(id){$(id).addEventListener("change",function(e){setMode(e.target.value,true)})});
+  var v="full";try{v=localStorage.getItem("sc-rmode")==="flow"?"flow":"full"}catch(e){}
+  if(v==="flow")$("rmFlow").checked=true;setMode(v,false)}
+var LS={get:function(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},
+  del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+var favs=[],favUndo=null,clearArm=0;
+function sanePick(k,p){if(!MEATS[k]||!p||!p.zones)return null;var d=DEFAULTS[k],z={},seen={};
+  for(var key in d.zones){z[key]=(Array.isArray(p.zones[key])?p.zones[key]:[]).filter(function(id){if(typeof id!=="string"||!BY[id]||seen[id])return false;seen[id]=1;return true})}
+  var w=+p.water;if(!isFinite(w))w=d.water;if(d.water>0)w=Math.min(2600,Math.max(800,Math.round(w/100)*100));else w=0;
+  return{water:w,zones:z}}
+function loadFavs(){var a=LS.get("sc-favs");favs=(Array.isArray(a)?a:[]).map(function(f){var sp=f&&sanePick(f.meat,f);return sp?{meat:f.meat,heat:f.heat==="hi"?"hi":"lo",water:sp.water,zones:sp.zones}:null}).filter(Boolean)}
+function favKey(f){return f.meat+"|"+(MEATS[f.meat].kind==="sv"?"":f.heat)+"|"+f.water+"|"+Object.keys(f.zones).sort().map(function(z){return z+":"+f.zones[z].slice().sort().join(",")}).join("|")}
+function curFav(){return{meat:state.meat,heat:state.heat,water:pick().water,zones:clone(pick().zones)}}
+function favIndex(){var k=favKey(curFav());for(var i=0;i<favs.length;i++)if(favKey(favs[i])===k)return i;return -1}
+function favMsg(text,undo){var el=$("favMsg");el.textContent=text;if(undo){var b=document.createElement("button");b.type="button";b.className="chipbtn";b.id="favUndo";b.textContent="復原";el.appendChild(b)}}
+function saveFavs(){return LS.set("sc-favs",favs)}
+function saveState(){LS.set("sc-state",clone(state))}
+function favSub(f){var m=MEATS[f.meat];return m.kind==="sv"?m.temp+"°C · "+fmtDur(m.time):(f.heat==="lo"?"LO ":"HIGH ")+fmtDur(f.heat==="lo"?m.lo:m.hi)+" · 水 "+f.water+" ml"}
+function renderFavs(){var cur=favIndex(),on=cur>=0;
+  Array.prototype.forEach.call(document.querySelectorAll(".favbtn"),function(b){b.setAttribute("aria-pressed",on?"true":"false");b.lastChild.textContent=on?"已在最愛":"加入最愛"});
+  $("favEmpty").style.display=favs.length?"none":"";
+  $("favList").innerHTML=favs.map(function(f,i){var m=MEATS[f.meat],ids=[];Object.keys(DEFAULTS[f.meat].zones).forEach(function(z){ids=ids.concat(f.zones[z])});var shown=ids.slice(0,9),more=ids.length-shown.length;
+    return '<li class="fav'+(i===cur?" on":"")+'"><button type="button" class="favgo" data-i="'+i+'"'+(i===cur?' aria-current="true"':"")+'><span class="big" style="background:'+(m.mc||"#F4D9C9")+';color:'+(m.mfg||"#1B2430")+'" aria-hidden="true">'+m.glyph+'</span>'+
+      '<span><span class="nm">'+esc(m.name)+'</span><span class="sub">'+esc(favSub(f))+'</span><span class="row" aria-label="'+esc(ids.length?names(ids):"沒有加料")+'">'+shown.map(function(id){return mf(faceOf(id))}).join("")+(more>0?'<span class="more">+'+more+'</span>':"")+'</span></span></button>'+
+      '<button type="button" class="favdel" data-i="'+i+'" aria-label="把'+esc(m.name)+'從最愛移除"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button></li>'}).join("")}
+function removeFav(i){var f=favs[i];if(!f)return;favUndo={f:f,i:i};favs.splice(i,1);saveFavs();favMsg("已把「"+MEATS[f.meat].name+"」從最愛移除。",true);renderFavs()}
+function toggleFav(){var i=favIndex();if(i>=0){removeFav(i);return}
+  favs.unshift(curFav());favUndo=null;favMsg(saveFavs()?"已加入最愛，存在這台裝置上。":"已加入最愛。這個瀏覽器不讓網頁存資料，所以關掉這一頁就會消失。");renderFavs()}
+function applyFav(i){var f=favs[i];if(!f)return;state.meat=f.meat;if(MEATS[f.meat].kind!=="sv")state.heat=f.heat;state.picks[f.meat]={water:f.water,zones:clone(f.zones)};
+  $("meat-"+f.meat).checked=true;$(state.heat==="hi"?"heatHi":"heatLo").checked=true;favUndo=null;favMsg("已套用「"+MEATS[f.meat].name+"」。");setHint("",false);resetSim();render();onMeat()}
+function wireFavs(){loadFavs();
+  document.addEventListener("click",function(e){var b=e.target.closest(".favbtn");if(b){toggleFav();return}
+    b=e.target.closest(".favgo");if(b){applyFav(+b.getAttribute("data-i"));return}
+    b=e.target.closest(".favdel");if(b){removeFav(+b.getAttribute("data-i"));return}
+    if(e.target.id==="favUndo"&&favUndo){favs.splice(Math.min(favUndo.i,favs.length),0,favUndo.f);favUndo=null;saveFavs();favMsg("已復原。");renderFavs();return}
+    if(e.target.id==="clearLocal"){var c=e.target;
+      if(!clearArm){c.textContent="再按一次，確定清除";clearArm=setTimeout(function(){clearArm=0;c.textContent="清除這台裝置上的資料"},4000);return}
+      clearTimeout(clearArm);clearArm=0;c.textContent="清除這台裝置上的資料";["sc-favs","sc-state","sc-rmode"].forEach(LS.del);favs=[];favUndo=null;favMsg("已清除。畫面上這一鍋還在，之後再調整才會重新存。");renderFavs()}})}
+function renderPlan(){var m=meat(),p=pick(),t=target(),s=startMin(),rows=[],mi=MINFO[state.meat],M={phases:[],marks:[],ticks:[]};
+  var add=function(time,sub,title,o){o=o||{};o.time=time;o.sub=sub;o.title=title;rows.push(o)};
+  var prepOf=function(ids,tail){return ids.filter(function(id){return INFO[id]}).map(function(id){return{f:faceOf(id),t:INFO[id][1]+(tail||"")+"。"}})};
+  var lcd="SLOW COOK · "+t.heat+" · "+fmtDur(t.time);
+  if(m.kind==="sv"){
+    var bag=p.zones.bag,plate=p.zones.plate,pl=plate.length?names(plate):"蔥蒜";lcd="SOUS VIDE · "+t.temp+"°C · "+fmtDur(t.time);
+    add(clock(s),"","加水、設定、預熱",{lcd:lcd,body:"內鍋加溫水到 MAX 線下方，放舒肥架、蓋上鍋蓋，按 START。用溫水可以少等幾分鐘。"});
+    add("預熱時","約 20 分鐘","前處理、封袋",{list:[{f:meatFace(),t:mi[1]+"。"}].concat(prepOf(bag)),body:m.bagHow+"。袋口留一角，慢慢壓進水裡把空氣擠掉再封口。"});
+    add(clock(s+20),"約","嗶三聲，放入袋子",{tiles:[meatFace()].concat(bag.map(faceOf)),body:"袋子整包泡在水面下、彼此不要疊住。再按一次 START 才會開始倒數。袋子浮起來就用夾子夾在鍋邊，或壓一個小盤子。"});
+    add(clock(s+20+t.time),"約",m.after[0],{body:m.after[1].replace("{plate}",pl)});
+    if(plate.length)add("上桌前","","準備配料",{list:prepOf(plate)});
+    add("上桌","","盛盤",{tiles:plate.map(faceOf),body:plate.length?m.serveWith.replace("{plate}",pl):m.serveNone});
+    M.phases=[{cls:"p1",name:"預熱",min:20,inside:"",note:"約 20 分鐘"},{cls:"p2",name:"恆溫",min:t.time,inside:t.temp+"°C · "+fmtDur(t.time)}];
+    M.marks=[{at:20,label:"放入袋子",faces:[meatFace()].concat(bag.map(faceOf))},{at:20+t.time,anchor:"right",label:"盛盤",faces:plate.map(faceOf)}];
+    M.ticks=[{at:0,t:clock(s)},{at:20,t:"約 "+clock(s+20)},{pos:"end",t:"約 "+clock(s+20+t.time)}];
+  }else{
+    var st=p.zones.start,late=p.zones.late,end=p.zones.end,sh=Math.floor(s/60),prepMin=m.blanch?40:25,warm=Math.max(0,960-t.time);
+    var overnight=state.heat==="lo"&&(sh>=20||sh<=3),isBase=m.kind==="base";
+    var water={g:"水",c:"#CFE6F5",n:p.water+" ml"},inFaces=(isBase?[]:[meatFace()]).concat(st.map(faceOf));
+    add(clock(s-prepMin),"","前處理",{list:[{f:meatFace(),t:mi[1]+"。"}].concat(prepOf(st),prepOf(late,"。先備好冷藏，後半段才放"),prepOf(end,"。先備好，起鍋前才放"))});
+    add(clock(s-10),"","入鍋",{tiles:inFaces.concat([{g:"薑",c:"#EAD9A0",n:"薑 3 片"},{g:"酒",c:"#DDEAF2",n:"米酒 1 大匙"},water]),body:"全部放進內鍋，倒入熱水，蓋好玻璃蓋。"+(st.indexOf("shiitake")>=0?"泡香菇的水濾過後可以一起倒入，熱水就少加一點。":"")+(isBase?"肉片先冰著，還不要放。":"")});
+    add(clock(s),"","設定面板，按 START",{lcd:lcd,body:"中途不要開蓋。"});
+    var maxLate=0,lateMarks=[];late.forEach(function(id){maxLate=Math.max(maxLate,BY[id].late)});
+    if(late.length&&!overnight){var groups={};late.forEach(function(id){var k=Math.min(BY[id].late,t.time);(groups[k]=groups[k]||[]).push(id)});
+      Object.keys(groups).map(Number).sort(function(a,b){return b-a}).forEach(function(k){add(clock(s+t.time-k),"","放入"+names(groups[k]),{tiles:groups[k].map(faceOf),body:"開蓋動作快一點，放完馬上蓋回去。"});
+        lateMarks.push({at:prepMin+t.time-k,anchor:"right",label:"後半段放入",faces:groups[k].map(faceOf)})})}
+    add(clock(s+t.time),"",(isBase?"湯底好了":"燉好了")+"，自動轉 KEEP WARM",{soft:"KEEP WARM，最晚到 "+clock(s+960),body:"不用起來關。時間到機器會自動關機。"});
+    var after=[];
+    if(late.length&&overnight){var re=Math.max(30,Math.ceil(maxLate/30)*30);after=after.concat(late.map(faceOf));
+      add("起床後","","放入"+names(late)+"，再燉 "+durWords(re),{tiles:late.map(faceOf),lcd:"SLOW COOK · HIGH · "+fmtDur(re),body:"這些料過夜會太爛，所以留到早上。KEEP WARM 不能拿來煮，要重新設定。"})}
+    if(isBase){after.push(meatFace());add("要喝之前","","把湯燒熱，涮肉片",{tiles:[meatFace()],lcd:"SLOW COOK · HIGH · 0:30",body:"先把湯燒熱。"+m.swish})}
+    if(end.length){after=after.concat(end.map(faceOf));add("起鍋前","","放入"+names(end),{tiles:end.map(faceOf),body:"湯夠熱的時候放，蓋上燜 5–10 分鐘。"})}
+    var salty=["kimchi","soy","douban"].some(function(x){return st.indexOf(x)>=0});
+    add("上桌","","調味",{tiles:salty?[]:[{g:"鹽",c:"#F4F6F8",n:Math.round(p.water*.007)+" 克"}],body:saltLine(st,p.water)+(m.done||"")});
+    M.phases=[{cls:"p1",name:"前處理",min:prepMin,inside:""},{cls:"p2",name:"燉煮",min:t.time,inside:t.heat+" "+fmtDur(t.time),short:fmtDur(t.time)},{cls:"p3",name:"保溫",min:warm,inside:"KEEP WARM",note:"最多 "+durWords(warm)}];
+    M.marks=[{at:prepMin,label:"一開始入鍋",faces:inFaces}].concat(lateMarks,[{at:prepMin+t.time,label:"燉好之後才放",faces:after}]);
+    M.ticks=[{at:prepMin,t:clock(s)},{at:prepMin+t.time,pos:"mid",t:clock(s+t.time)},{pos:"end",t:clock(s+960)}];
+  }
+  renderTimeline(M);renderComp();renderFlow();
+  $("planList").innerHTML=rows.map(function(r){var b=(r.lcd?'<span class="lcdchip">'+esc(r.lcd)+'</span>':"")+(r.soft?'<span class="softchip">'+esc(r.soft)+'</span>':"")+(r.tiles&&r.tiles.length?ptiles(r.tiles):"")+
+      (r.list&&r.list.length?'<ul class="preps">'+r.list.map(function(x){return'<li>'+mf(x.f)+'<span><b>'+esc(x.f.n)+'</b>　'+esc(x.t)+'</span></li>'}).join("")+'</ul>':"")+(r.body?'<p>'+esc(r.body)+'</p>':"");
+    return '<li><div class="t">'+esc(r.time)+(r.sub?'<small>'+esc(r.sub)+'</small>':"")+'</div><div class="sb"><h3>'+esc(r.title)+'</h3>'+b+'</div></li>'}).join("");
+}
+
+var checkKind="";
+function renderChecks(){var k=kindZ();if(k===checkKind)return;checkKind=k;
+  $("checkList").innerHTML=CHECKS[k].map(function(c,n){return '<li><label for="chk-'+k+'-'+n+'"><input type="checkbox" id="chk-'+k+'-'+n+'"><span>'+esc(c)+'</span></label></li>'}).join("")}
+
+/* ---------- 3D 場景 ---------- */
+var S3=null;
+function lcdInfo(){var s=sim;
+  if(!s.power)return{str:" :  ",unit:"",off:true};
+  if(s.phase==="warm"||s.phase==="done")return{str:"0:00",unit:""};
+  if(s.mode==="sv"&&(s.phase==="preheat"||s.phase==="ready"||(s.phase==="idle"&&s.field==="temp")))return{str:String(s.temp),unit:"°C"};
+  return{str:fmtDur(simTime()),unit:""}}
+function init3D(){
+  var T=window.THREE,host=$("stage3d");if(!T||!host)return null;
+  var renderer;try{renderer=new T.WebGLRenderer({antialias:true})}catch(e){return null}
+  var OV=1.28,Y0=.56,Y1=1.72,HH=Y1-Y0,PI=Math.PI,TAN=Math.tan(17*PI/180);
+  var reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches);
+  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.82;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  var cv=renderer.domElement;host.appendChild(cv);
+  var scene=new T.Scene();scene.background=new T.Color(0xD9E2E8);
+  var cam=new T.PerspectiveCamera(34,1.3,.1,80);
+  function ctex(w,h,draw){var c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t}
+  function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+  function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h}
+
+  /* 環境反射與燈光 */
+  (function(){var pm=new T.PMREMGenerator(renderer),es=new T.Scene();
+    var g=ctex(8,256,function(x,w,h){var gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#9fb0bd");gr.addColorStop(.42,"#dfe7ec");gr.addColorStop(.52,"#77828b");gr.addColorStop(1,"#2c3136");x.fillStyle=gr;x.fillRect(0,0,w,h)});
+    es.add(new T.Mesh(new T.SphereGeometry(30,24,16),new T.MeshBasicMaterial({map:g,side:T.BackSide})));
+    var wb=new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide});
+    [[8,10,6,7,7],[-9,7,4,5,6],[0,9,-10,10,4]].forEach(function(a){var b=new T.Mesh(new T.PlaneGeometry(a[3],a[4]),wb);b.position.set(a[0],a[1],a[2]);b.lookAt(0,1,0);es.add(b)});
+    scene.environment=pm.fromScene(es,.03).texture;pm.dispose()})();
+  scene.add(new T.HemisphereLight(0xffffff,0x8d979f,.38));
+  var sun=new T.DirectionalLight(0xfff1dc,1.25);sun.position.set(5,9,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=7;sun.shadow.camera.bottom=-7;sun.shadow.camera.near=1;sun.shadow.camera.far=30;sun.shadow.bias=-.0006;scene.add(sun);
+
+  /* 檯面與牆 */
+  var terr=ctex(256,256,function(x,w,h){x.fillStyle="#DAD6CF";x.fillRect(0,0,w,h);var R=rng(7),cols=["#B9B3A8","#8E8A84","#EFEBE4","#A7B0B5","#C9A98C"];
+    for(var i=0;i<420;i++){x.fillStyle=cols[Math.floor(R()*cols.length)];x.beginPath();x.ellipse(R()*w,R()*h,1+R()*4,1+R()*3,R()*3,0,6.3);x.fill()}});
+  terr.wrapS=terr.wrapT=T.RepeatWrapping;terr.repeat.set(12,4.5);
+  var counter=new T.Mesh(new T.BoxGeometry(44,.4,16),new T.MeshStandardMaterial({map:terr,roughness:.7,metalness:0}));counter.position.set(0,-.2,.6);counter.receiveShadow=true;scene.add(counter);
+  var tile=ctex(128,128,function(x,w,h){x.fillStyle="#F3F6F7";x.fillRect(0,0,w,h);x.strokeStyle="#C4CED4";x.lineWidth=4;x.strokeRect(0,0,w,h)});
+  tile.wrapS=tile.wrapT=T.RepeatWrapping;tile.repeat.set(30,5);
+  var wall=new T.Mesh(new T.PlaneGeometry(44,7.5),new T.MeshStandardMaterial({map:tile,roughness:.3,metalness:0}));wall.position.set(0,3.7,-3.6);wall.receiveShadow=true;scene.add(wall);
+
+  /* 鍋體材質 */
+  var steel=new T.MeshStandardMaterial({color:0xD3D9DE,metalness:1,roughness:.27,side:T.DoubleSide});
+  var dark=new T.MeshStandardMaterial({color:0x23272B,metalness:.3,roughness:.5,side:T.DoubleSide,envMapIntensity:.5});
+  var black=new T.MeshStandardMaterial({color:0x121417,metalness:.1,roughness:.45,envMapIntensity:.35});
+  var glass=new T.MeshPhysicalMaterial({color:0xDCEBF3,transparent:true,opacity:.3,envMapIntensity:1.3,roughness:.05,metalness:0,side:T.DoubleSide,depthWrite:false});
+  var liquidM=new T.MeshStandardMaterial({color:0xDDBF6A,transparent:true,opacity:.82,roughness:.35,metalness:0,envMapIntensity:.3});
+  var ceramic=new T.MeshStandardMaterial({color:0xF7F7F4,roughness:.25,metalness:0,side:T.DoubleSide});
+  function lathe(pts,m,sx){var o=new T.Mesh(new T.LatheGeometry(pts.map(function(p){return new T.Vector2(p[0],p[1])}),64),m);o.scale.x=sx||OV;return o}
+
+  /* 鍋體：長方體機身，長寬高比例取自規格 17.3 × 11.5 × 9 吋 */
+  var W=4.4,D=2.92,WI=W-1.12,DI=D-1.12;
+  function rrect(w,d,r){var s=new T.Shape(),x=-w/2,y=-d/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+d-r);s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);s.lineTo(x+r,y+d);s.quadraticCurveTo(x,y+d,x,y+d-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+  function prism(w,d,r,h,m,hw,hd,hr){var sh=rrect(w,d,r);if(hw)sh.holes.push(rrect(hw,hd,hr));var g=new T.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false,curveSegments:8});g.rotateX(-PI/2);return new T.Mesh(g,m)}
+  var cooker=new T.Group();scene.add(cooker);
+  var base=prism(W,D,.3,1.62,steel,W-.9,D-.9,.2);base.castShadow=true;base.renderOrder=3;cooker.add(base);
+  var foot=prism(W-.12,D-.12,.26,.05,black);cooker.add(foot);
+  var floorB=prism(W-.9,D-.9,.2,.04,steel);floorB.position.y=.3;floorB.renderOrder=3;cooker.add(floorB);
+  var vessel=new T.Group();cooker.add(vessel);
+  [prism(W-.96,D-.96,.18,1.2,dark,WI,DI,.14),prism(W-.96,D-.96,.18,.06,dark),prism(W-.3,D-.3,.24,.05,dark,WI,DI,.14)].forEach(function(o,n){o.position.y=n===2?1.67:.5;o.renderOrder=2;vessel.add(o)});
+  [-1,1].forEach(function(sd){var h=new T.Mesh(new T.BoxGeometry(.3,.2,1.15),black);h.position.set(sd*(W/2+.13),1.25,0);h.castShadow=true;cooker.add(h)});
+  var liquid=prism(WI-.02,DI-.02,.13,1,liquidM);liquid.position.y=Y0;liquid.scale.y=.6;liquid.renderOrder=1;cooker.add(liquid);
+  var oilT=ctex(256,256,function(x,w,h){x.clearRect(0,0,w,h);var R=rng(31);for(var i=0;i<70;i++){var a=R()*w,b=R()*h,r=3+R()*11;x.fillStyle="rgba(255,236,170,"+(.18+R()*.22)+")";x.beginPath();x.arc(a,b,r,0,6.3);x.fill();x.strokeStyle="rgba(255,250,225,.5)";x.lineWidth=1;x.stroke()}});
+  oilT.wrapS=oilT.wrapT=T.RepeatWrapping;oilT.repeat.set(.6,.6);
+  var surf=new T.Mesh((function(){var g=new T.ShapeGeometry(rrect(WI-.06,DI-.06,.12),8);g.rotateX(-PI/2);return g})(),new T.MeshStandardMaterial({map:oilT,transparent:true,roughness:.15,metalness:0,depthWrite:false}));surf.renderOrder=2;cooker.add(surf);
+
+  /* 機身面板：貼在弧面上，直接點 */
+  var PW=768,PH=384,pc=document.createElement("canvas");pc.width=PW;pc.height=PH;var px=pc.getContext("2d");
+  var ptex=new T.CanvasTexture(pc);ptex.encoding=T.sRGBEncoding;ptex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  var BTN=[["kOn","ON/OFF"],["kMode","MODE"],["kTT","TEMP/TIME"],["kDown","▼"],["kUp","▲"],["kStart","START / CANCEL"]].map(function(b,n){return{id:b[0],label:b[1],x:18+(n%3)*250,y:140+Math.floor(n/3)*122,w:232,h:110}});
+  var pressed=null;
+  function drawPanel(){var s=sim,x=px,L=lcdInfo(),ck=coach().keys,ON="#FF3B30",OFF="#3A1512",FONT="system-ui,-apple-system,'Segoe UI',sans-serif";
+    x.fillStyle="#0B0D10";x.fillRect(0,0,PW,PH);x.strokeStyle="#2A2F36";x.lineWidth=6;x.strokeRect(3,3,PW-6,PH-6);
+    x.textBaseline="middle";x.textAlign="left";x.font="700 24px "+FONT;
+    [["sv","SOUS VIDE",46],["slow","SLOW COOK",96]].forEach(function(m){var on=s.power&&s.mode===m[0];x.fillStyle=on?ON:OFF;x.beginPath();x.arc(36,m[2],7,0,6.3);x.fill();x.fillStyle=on?"#F2F4F6":"#6B7480";x.fillText(m[1],56,m[2]+1)});
+    [["LO","LO",38],["HIGH","HIGH",70],["WARM","KEEP WARM",102]].forEach(function(h){var on=s.power&&s.mode==="slow"&&((s.phase==="warm"&&h[0]==="WARM")||(s.phase!=="warm"&&h[0]===s.heat));
+      x.fillStyle=on?ON:OFF;x.fillRect(528,h[2]-3,24,6);x.fillStyle=on?"#F2F4F6":"#6B7480";x.fillText(h[1],564,h[2]+1)});
+    x.fillStyle="#150606";rr(x,262,12,244,116,12);x.fill();x.strokeStyle="#2a1010";x.lineWidth=2;x.stroke();
+    var sc=2.2,w=0;for(var n=0;n<L.str.length;n++)w+=L.str[n]===":"?10:28;if(L.unit)w+=30;
+    var ox=384-w*sc/2,oy=70-20*sc;
+    for(n=0;n<L.str.length;n++){var ch=L.str[n];
+      if(ch===":"){x.fillStyle=L.off?OFF:ON;x.fillRect(ox+2*sc,oy+11*sc,4*sc,4*sc);x.fillRect(ox+2*sc,oy+25*sc,4*sc,4*sc);ox+=10*sc;continue}
+      var lit=SEG[ch]||"";for(var k in SEGPOS){var q=SEGPOS[k];x.fillStyle=(!L.off&&lit.indexOf(k)>=0)?ON:OFF;x.fillRect(ox+q[0]*sc,oy+q[1]*sc,q[2]*sc,q[3]*sc)}ox+=28*sc}
+    if(L.unit){x.fillStyle=ON;x.font="700 30px "+FONT;x.fillText(L.unit,ox+2,oy+20)}
+    BTN.forEach(function(b){var nx=ck.indexOf(b.id)>=0,dn=pressed&&pressed.b===b;x.fillStyle=dn?"#3A424C":"#1A1E23";rr(x,b.x,b.y,b.w,b.h,14);x.fill();
+      x.lineWidth=nx?7:3;x.strokeStyle=nx?"#FFD34D":(b.id==="kStart"?ON:"#474E57");x.stroke();
+      x.fillStyle="#F2F4F6";x.textAlign="center";x.font="700 "+(b.label.length<2?54:(b.label.length>10?23:34))+"px "+FONT;x.fillText(b.label,b.x+b.w/2,b.y+b.h/2+2);x.textAlign="left"});
+    ptex.needsUpdate=true;dirty=true}
+  var front=new T.MeshStandardMaterial({map:ptex,emissive:0xffffff,emissiveMap:ptex,emissiveIntensity:.6,roughness:.3,metalness:0});
+  var PWW=3.1,PYC=.83,PHH=1.5;
+  var panel=new T.Mesh(new T.PlaneGeometry(PWW,PHH),front);panel.position.set(0,PYC,D/2+.006);panel.renderOrder=4;cooker.add(panel);
+
+  /* 鍋蓋：長方形強化玻璃蓋 */
+  var lid=new T.Group();lid.position.set(0,Y1,0);cooker.add(lid);
+  var dome=prism(W-.36,D-.36,.22,.05,glass);dome.position.y=.02;dome.renderOrder=6;lid.add(dome);
+  var rim=prism(W-.3,D-.3,.24,.08,steel,W-.5,D-.5,.17);rim.castShadow=true;lid.add(rim);
+  var knob=new T.Mesh(new T.CylinderGeometry(.2,.24,.16,24),black);knob.position.y=.27;knob.castShadow=true;lid.add(knob);
+  var stem=new T.Mesh(new T.CylinderGeometry(.09,.09,.14,16),black);stem.position.y=.14;lid.add(stem);
+
+  /* 水位線、輪廓與標籤（透視用） */
+  function hoop(y,w,d,r,col,th){th=th||.035;var o=prism(w,d,r,th,new T.MeshBasicMaterial({color:col}),w-th*2,d-th*2,Math.max(.02,r-th));o.position.y=y;cooker.add(o);return o}
+  function label(){var c=document.createElement("canvas");c.width=256;c.height=64;var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;
+    var s=new T.Sprite(new T.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(1.6,.4,1);s.renderOrder=9;
+    s.say=function(txt,col){var x=c.getContext("2d");x.clearRect(0,0,256,64);x.fillStyle="rgba(255,255,255,.94)";rr(x,2,8,252,48,24);x.fill();x.strokeStyle=col;x.lineWidth=3;x.stroke();
+      x.fillStyle=col;x.font="700 25px system-ui,'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(txt,128,33);t.needsUpdate=true};
+    scene.add(s);return s}
+  var yHalf=Y0+HH*HALF/CAP,yMax=Y0+HH*MAXV/CAP;
+  var rHalf=hoop(yHalf,W+.14,D+.14,.37,0x1D4E9E),rMax=hoop(yMax,W+.14,D+.14,.37,0xB3261E);
+  var outl=[[1.6,W+.02,D+.02,.31],[.02,W+.02,D+.02,.31],[Y1,WI,DI,.14],[Y0,WI,DI,.14]].map(function(a){return hoop(a[0],a[1],a[2],a[3],0x6F7B86,.026)});
+  var lHalf=label(),lMax=label(),lCur=label();
+  lHalf.say("半鍋 2.8 L","#1D4E9E");lHalf.position.set(-2.35,yHalf-.22,1.75);
+  lMax.say("上限 約 3.7 L","#B3261E");lMax.position.set(-2.35,yMax+.24,1.75);
+
+  /* 兩個盤子：左邊放火鍋肉片，右邊放最後才加的料 */
+  var PA=[-3.5,1.55],PB=[3.45,1.6];
+  function dish(p){var o=lathe([[0,.03],[.72,.03],[.96,.13],[1.0,.13],[.74,0],[0,0]],ceramic,1);o.position.set(p[0],0,p[1]);o.receiveShadow=true;o.castShadow=true;scene.add(o);return o}
+  var plateA=dish(PA),plateB=dish(PB);
+
+  /* ---------- 食材建模 ---------- */
+  var contents=new T.Group();scene.add(contents);
+  var GC={},MC={},TXC={};
+  function G(k,f){return GC[k]||(GC[k]=f())}
+  function MM(k,o){if(!MC[k]){var p={roughness:.55,metalness:0,envMapIntensity:.5};for(var q in o)p[q]=o[q];if(typeof p.color==="string")p.color=new T.Color(p.color);MC[k]=new T.MeshStandardMaterial(p)}return MC[k]}
+  function tx(k,w,h,d){return TXC[k]||(TXC[k]=ctex(w,h,d))}
+  function tMarble(k,bg,fat,n,wd){return tx(k,128,128,function(x,w,h){x.fillStyle=bg;x.fillRect(0,0,w,h);var R=rng(hash(k));x.strokeStyle=fat;x.lineCap="round";
+    for(var i=0;i<n;i++){x.globalAlpha=.5+R()*.45;x.lineWidth=wd*(.4+R());var a=R()*w,b=R()*h;x.beginPath();x.moveTo(a,b);x.bezierCurveTo(a+R()*50-25,b+R()*40-20,a+R()*70-35,b+R()*50-25,a+R()*90-45,b+R()*60-30);x.stroke()}x.globalAlpha=1})}
+  function tRadial(k,bg,line,n,core,rimc){return tx(k,128,128,function(x,w,h){x.fillStyle=rimc||bg;x.fillRect(0,0,w,h);x.fillStyle=bg;x.beginPath();x.arc(64,64,rimc?55:64,0,6.3);x.fill();x.strokeStyle=line;x.lineWidth=2;
+    for(var i=0;i<n;i++){var a=i/n*6.283;x.beginPath();x.moveTo(64+Math.cos(a)*9,64+Math.sin(a)*9);x.lineTo(64+Math.cos(a)*53,64+Math.sin(a)*53);x.stroke()}
+    if(core){x.fillStyle=core;x.beginPath();x.arc(64,64,17,0,6.3);x.fill()}})}
+  function tLeaf(k,rib,edge,spots){return tx(k,128,128,function(x,w,h){var g=x.createLinearGradient(0,h,0,0);g.addColorStop(0,rib);g.addColorStop(.5,edge);g.addColorStop(1,edge);x.fillStyle=g;x.fillRect(0,0,w,h);
+    x.strokeStyle=rib;x.globalAlpha=.9;x.lineWidth=8;x.beginPath();x.moveTo(64,128);x.lineTo(64,18);x.stroke();x.lineWidth=2;x.globalAlpha=.6;
+    for(var i=0;i<6;i++){var y=118-i*17;x.beginPath();x.moveTo(64,y);x.quadraticCurveTo(40,y-10,6,y-28);x.moveTo(64,y);x.quadraticCurveTo(88,y-10,122,y-28);x.stroke()}
+    x.globalAlpha=1;if(spots){var R=rng(5);x.fillStyle=spots;for(i=0;i<90;i++){x.globalAlpha=.5+R()*.5;x.fillRect(R()*w,R()*h,2+R()*4,2+R()*4)}x.globalAlpha=1}})}
+  function tSpeck(k,bg,dot,n,sz){return tx(k,64,64,function(x,w,h){x.fillStyle=bg;x.fillRect(0,0,w,h);var R=rng(hash(k));x.fillStyle=dot;for(var i=0;i<n;i++){x.globalAlpha=.35+R()*.6;x.beginPath();x.arc(R()*w,R()*h,sz*(.5+R()),0,6.3);x.fill()}x.globalAlpha=1})}
+  function tFiber(k,bg,line,n,bold){return tx(k,128,128,function(x,w,h){x.fillStyle=bg;x.fillRect(0,0,w,h);var R=rng(hash(k));x.strokeStyle=line;
+    for(var i=0;i<n;i++){var bd=bold&&i<bold;x.globalAlpha=bd?.85:.2+R()*.45;x.lineWidth=bd?4+R()*3:1+R();var u=R()*w;x.beginPath();x.moveTo(u,0);x.bezierCurveTo(u+R()*14-7,40,u+R()*14-7,90,u+R()*10-5,128);x.stroke()}x.globalAlpha=1})}
+  function displace(g,amp,f,sd){var p=g.attributes.position,v=new T.Vector3();for(var i=0;i<p.count;i++){v.fromBufferAttribute(p,i);
+    var n=Math.sin(v.x*f+sd)*Math.cos(v.y*f*1.3+sd*2)+Math.sin(v.z*f*.9+sd*.5)*.6+Math.sin((v.x+v.y+v.z)*f*2.1+sd)*.3;v.multiplyScalar(1+amp*n);p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g}
+  function cylM(k,rt,rb,h,side,cap){return new T.Mesh(G(k,function(){return new T.CylinderGeometry(rt,rb,h,20)}),[side,cap,cap])}
+  function leafG(k,w,h,curl,crk){return G(k,function(){var g=new T.PlaneGeometry(w,h,10,10),p=g.attributes.position;
+    for(var i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),t=y/h+.5,x2=x*(.45+.75*Math.sin(.3+t*2.3));
+      p.setXYZ(i,x2,y,curl*(x2*x2/w*2.4+(t-.5)*(t-.5)*h*.7)+crk*t*(Math.sin(x*38+y*17)+.6*Math.cos(y*41+x*9)))}
+    g.computeVertexNormals();g.rotateX(-PI/2);return g})}
+  function leaf(k,w,h,curl,crk,tex,rough){return new T.Mesh(leafG(k,w,h,curl,crk),MM(k,{map:tex,side:T.DoubleSide,roughness:rough||.6}))}
+  function grp(){var g=new T.Group();for(var i=0;i<arguments.length;i++)g.add(arguments[i]);return g}
+  function at(o,x,y,z){o.position.set(x,y,z);return o}
+  var KIT={
+    /* ---- 蔬菜、配料 ---- */
+    radish:{n:4,s:.2,make:function(){return cylM("radish",.2,.21,.27,MM("radS",{color:"#F4F4EA",roughness:.45}),MM("radC",{map:tRadial("radC","#F8F8F0","#E2E6D8",22,null,"#ECEEDF"),roughness:.4}))}},
+    corn:{n:3,s:.19,make:function(){var k=tx("cornK",64,64,function(x){x.fillStyle="#C99400";x.fillRect(0,0,64,64);for(var i=0;i<4;i++)for(var j=0;j<4;j++){x.fillStyle="#F6CC38";rr(x,i*16+1.5,j*16+1.5,13,13,5);x.fill();x.fillStyle="rgba(255,255,220,.55)";x.beginPath();x.arc(i*16+6,j*16+5.5,2.4,0,6.3);x.fill()}}),
+        b=tx("cornB",64,64,function(x){x.fillStyle="#000";x.fillRect(0,0,64,64);for(var i=0;i<4;i++)for(var j=0;j<4;j++){var g=x.createRadialGradient(i*16+8,j*16+8,1,i*16+8,j*16+8,8);g.addColorStop(0,"#fff");g.addColorStop(1,"#222");x.fillStyle=g;rr(x,i*16+1,j*16+1,14,14,5);x.fill()}});
+        k.wrapS=k.wrapT=b.wrapS=b.wrapT=T.RepeatWrapping;k.repeat.set(5,1.25);b.repeat.set(5,1.25);
+        return cylM("corn",.19,.19,.3,MM("cornS",{map:k,bumpMap:b,bumpScale:.03,roughness:.4}),MM("cornC",{map:tRadial("cornC","#F3E7A8","#DCC873",16,"#EDE2B5","#E9C33C"),roughness:.6}))}},
+    carrot:{n:4,s:.13,make:function(){return cylM("carrot",.1,.14,.26,MM("carS",{map:tFiber("carS","#EC7A22","#C95F12",26),roughness:.5}),MM("carC",{map:tRadial("carC","#F2913A","#F7B56B",18,"#F7B25A"),roughness:.5}))}},
+    tomato:{n:3,s:.19,flat:1,make:function(){var g=G("tom",function(){var s=new T.SphereGeometry(.2,24,16),p=s.attributes.position;for(var i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.05*Math.cos(5*Math.atan2(z,x))*(1-Math.abs(y)/.2*.5);p.setXYZ(i,x*k,y*.84-(y>.15?(y-.15)*.9:0),z*k)}s.computeVertexNormals();return s});
+        var st=G("tomS",function(){var sh=new T.Shape();for(var i=0;i<10;i++){var a=i/10*6.283,r=i%2?.028:.085;if(i)sh.lineTo(Math.cos(a)*r,Math.sin(a)*r);else sh.moveTo(r,0)}var q=new T.ShapeGeometry(sh);q.rotateX(-PI/2);return q});
+        return grp(new T.Mesh(g,MM("tom",{color:"#D52B1C",roughness:.2,envMapIntensity:1})),at(new T.Mesh(st,MM("tomL",{color:"#3F7D2E",side:T.DoubleSide})),0,.128,0),at(new T.Mesh(G("tomT",function(){return new T.CylinderGeometry(.012,.016,.05,6)}),MM("tomL",{})),0,.15,0))}},
+    onion:{n:3,s:.18,make:function(){var m=MM("onion",{map:tFiber("onion","#F7F2E2","#D8CC9E",30),side:T.DoubleSide,roughness:.35}),g=G("onion",function(){return new T.SphereGeometry(.2,16,12,0,1.9)});
+        var a=new T.Mesh(g,m),b=new T.Mesh(g,m),c=new T.Mesh(g,m);b.scale.setScalar(.8);c.scale.setScalar(.6);var o=grp(a,b,c);o.children.forEach(function(q){q.position.set(-.07,0,-.07)});return o}},
+    potato:{n:3,s:.2,make:function(){var o=new T.Mesh(G("potato",function(){return displace(new T.SphereGeometry(.2,16,12),.09,9,2)}),MM("potato",{map:tSpeck("potato","#E6CF86","#C9A85A",26,1.6),roughness:.7}));o.scale.set(1.15,.85,.95);return o}},
+    lotus:{n:4,s:.1,flat:1,make:function(){return new T.Mesh(G("lotus",function(){var sh=new T.Shape();sh.absarc(0,0,.24,0,6.2832,false);var hs=[[0,0,.036]];for(var i=0;i<7;i++){var a=i/7*6.283;hs.push([Math.cos(a)*.135,Math.sin(a)*.135,.05])}
+        hs.forEach(function(h){var p=new T.Path();p.absarc(h[0],h[1],h[2],0,6.2832,true);sh.holes.push(p)});var g=new T.ExtrudeGeometry(sh,{depth:.07,bevelEnabled:false,curveSegments:20});g.translate(0,0,-.035);g.rotateX(-PI/2);return g}),MM("lotus",{color:"#E4CDB2",roughness:.6}))}},
+    burdock:{n:5,s:.06,make:function(){return cylM("burdock",.05,.058,.5,MM("burS",{map:tSpeck("burS","#7B5A3A","#59402A",40,1.2),roughness:.8}),MM("burC",{color:"#EDE3CC"}))}},
+    shiitake:{n:5,s:.12,flat:1,make:function(){var cap=new T.Mesh(G("shiC",function(){return new T.LatheGeometry([[0,.105],[.08,.098],[.15,.062],[.185,.02],[.17,0],[.1,.018],[0,.026]].map(function(p){return new T.Vector2(p[0],p[1])}),24)}),
+          MM("shiC",{map:tx("shiT",128,128,function(x,w,h){x.fillStyle="#553827";x.fillRect(0,0,w,h);var R=rng(9);x.strokeStyle="#CDB18C";x.lineWidth=2.5;for(var i=0;i<22;i++){var a=R()*w,b=R()*h;x.beginPath();x.moveTo(a,b);x.lineTo(a+R()*40-20,b+R()*40-20);x.lineTo(a+R()*50-25,b+R()*50-25);x.stroke()}}),side:T.DoubleSide,roughness:.75}));
+        var gill=new T.Mesh(G("shiG",function(){var g=new T.CircleGeometry(.165,24);g.rotateX(PI/2);return g}),MM("shiG",{map:tRadial("shiG","#D9C7A8","#B9A27E",40),side:T.DoubleSide}));
+        return grp(cap,at(gill,0,.012,0),at(new T.Mesh(G("shiS",function(){return new T.CylinderGeometry(.035,.04,.12,10)}),MM("shiS",{color:"#E6D8BC"})),0,-.05,0))}},
+    scallop:{n:4,s:.08,make:function(){return cylM("scallop",.09,.085,.08,MM("scaS",{map:tFiber("scaS","#E2C27C","#B98F45",40),roughness:.6}),MM("scaC",{color:"#EAD08E"}))}},
+    jujube:{n:6,s:.08,make:function(){var o=new T.Mesh(G("jujube",function(){return displace(new T.SphereGeometry(.08,14,10),.07,42,4)}),MM("jujube",{color:"#7E1C14",roughness:.3,envMapIntensity:.9}));o.scale.set(1,1.4,1);return o}},
+    kimchi:{n:5,s:.03,flat:1,make:function(){return leaf("kimchi",.3,.26,.5,.03,tLeaf("kimchi","#F1D2A4","#D9482B","#B32414"),.4)}},
+    wintermelon:{n:4,s:.14,make:function(){var p=MM("wmF",{color:"#E9F3DE",roughness:.35}),sk=MM("wmS",{map:tSpeck("wmS","#2F6B3A","#8FBF8A",18,1.2),roughness:.5});return new T.Mesh(G("wm",function(){return new T.BoxGeometry(.32,.2,.28)}),[p,p,sk,p,p,p])}},
+    yam:{n:4,s:.16,make:function(){return cylM("yam",.16,.17,.24,MM("yamS",{map:tSpeck("yamS","#C9A97A","#7E6040",34,1.1),roughness:.8}),MM("yamC",{color:"#FBF8EE",roughness:.35}))}},
+    napa:{n:5,s:.03,flat:1,make:function(){return leaf("napa",.34,.42,.5,.03,tLeaf("napa","#FBFBF2","#DCE79E"))}},
+    cabbage:{n:5,s:.03,flat:1,make:function(){return leaf("cabbage",.36,.32,.75,.045,tLeaf("cabbage","#EEF3DA","#98C96A"))}},
+    tofu:{n:5,s:.12,make:function(){return new T.Mesh(G("tofu",function(){return displace(new T.BoxGeometry(.26,.2,.26,3,3,3),.012,14,1)}),MM("tofu",{color:"#FBF8EC",roughness:.4}))}},
+    enoki:{n:3,s:.04,flat:1,make:function(R){var o=new T.Group(),sg=G("enS",function(){return new T.CylinderGeometry(.011,.014,.4,5)}),cg=G("enC",function(){return new T.SphereGeometry(.03,8,6)}),m=MM("enoki",{color:"#F3E9CC",roughness:.5});
+        for(var i=0;i<8;i++){var s=grp(new T.Mesh(sg,m),at(new T.Mesh(cg,m),0,.2,0));s.position.set((R()-.5)*.09,0,(R()-.5)*.09);s.rotation.set((R()-.5)*.22,0,(R()-.5)*.22);o.add(s)}o.rotation.z=1.5;return grp(o)}},
+    goji:{n:14,s:.03,make:function(){var o=new T.Mesh(G("goji",function(){return new T.SphereGeometry(.03,8,6)}),MM("goji",{color:"#D5351F",roughness:.35}));o.scale.set(1,1.7,1);return o}},
+    greens:{n:5,s:.03,flat:1,make:function(){return grp(leaf("greens",.24,.3,.4,.03,tLeaf("greens","#8CC766","#2F8A3B")),at(new T.Mesh(G("grS",function(){var g=new T.CylinderGeometry(.018,.024,.24,6);g.rotateX(PI/2);return g}),MM("grS",{color:"#D5EBB8"})),0,.005,.26))}},
+    vermicelli:{n:3,s:.02,flat:1,make:function(){return new T.Mesh(G("verm",function(){var R=rng(77),pts=[];for(var i=0;i<14;i++){var a=i*2.31,r=.08+R()*.16;pts.push(new T.Vector3(Math.cos(a)*r,(R()-.5)*.05,Math.sin(a)*r))}return new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),110,.011,5,true)}),MM("verm",{color:"#F4F7F8",transparent:true,opacity:.78,roughness:.2,envMapIntensity:1}))}},
+    spice:{n:1,s:.12,flat:1,make:function(){var m=MM("spice",{map:tSpeck("spice","#E8DEC8","#C9BB9C",60,.8),roughness:.9}),b=new T.Mesh(G("spB",function(){return new T.SphereGeometry(.17,14,10)}),m);b.scale.set(1.15,.6,1);
+        return grp(b,at(new T.Mesh(G("spN",function(){return new T.CylinderGeometry(.05,.03,.07,8)}),m),0,.11,0),at(new T.Mesh(G("spT",function(){var g=new T.TorusGeometry(.035,.009,5,12);g.rotateX(PI/2);return g}),MM("spT",{color:"#B79A6A"})),0,.09,0))}},
+    /* ---- 舒肥的調味與盤飾 ---- */
+    garlic:{n:8,s:.01,flat:1,make:function(){var o=new T.Mesh(G("garlic",function(){return new T.CylinderGeometry(.07,.07,.014,12)}),MM("garlic",{color:"#F5ECD2",roughness:.4}));o.scale.set(1,1,.68);return o}},
+    scallion:{n:14,s:.02,make:function(){return new T.Mesh(G("scal",function(){return new T.CylinderGeometry(.03,.03,.035,10,1,true)}),MM("scal",{color:"#55A84E",side:T.DoubleSide,roughness:.5}))}},
+    onions:{n:10,s:.01,flat:1,make:function(){return new T.Mesh(G("onS",function(){var g=new T.TorusGeometry(.14,.012,5,14,2.8);g.rotateX(PI/2);return g}),MM("onS",{color:"#F1EAF3",roughness:.35}))}},
+    lemon:{n:1,s:.1,flat:1,make:function(){var sk=new T.Mesh(G("lemS",function(){var g=displace(new T.SphereGeometry(.17,20,12,0,6.2832,0,PI/2),.012,60,3);g.rotateX(PI);return g}),MM("lemS",{color:"#F2CE1B",roughness:.45}));
+        return grp(sk,new T.Mesh(G("lemC",function(){var g=new T.CircleGeometry(.168,24);g.rotateX(-PI/2);return g}),MM("lemC",{map:tRadial("lemC","#F7EE9A","#FFFDF0",9,"#FFFBE0","#FBF6DA"),roughness:.3})))}},
+    lettuce:{n:3,s:.03,flat:1,make:function(){return leaf("lettuce",.44,.4,.6,.075,tLeaf("lettuce","#DDEFB5","#7CC251"))}},
+    satay:{n:1,s:.02,flat:1,make:function(){return sauce("satay",MM("satay",{map:tSpeck("satay","#7A4A22","#3E2510",40,1.4),roughness:.5}))}},
+    oyster:{n:1,s:.02,flat:1,make:function(){return sauce("oyster",MM("oyster",{color:"#2B170C",roughness:.3,envMapIntensity:.35}))}},
+    chili:{n:18,s:.01,make:function(){return new T.Mesh(G("sp12",function(){return new T.SphereGeometry(.013,6,4)}),MM("chili",{color:"#D4452C"}))}},
+    salt:{n:22,s:.01,make:function(){return new T.Mesh(G("salt",function(){return new T.BoxGeometry(.018,.018,.018)}),MM("salt",{color:"#FFFFFF",roughness:.3}))}},
+    pepper:{n:22,s:.01,make:function(){return new T.Mesh(G("sp12",function(){return new T.SphereGeometry(.013,6,4)}),MM("pepper",{color:"#26221F",roughness:.8}))}},
+    koji:{n:20,s:.01,make:function(){var o=new T.Mesh(G("sp18",function(){return new T.SphereGeometry(.018,6,4)}),MM("koji",{color:"#EFE2BE"}));o.scale.set(1,.7,1.7);return o}},
+    miso:{n:5,s:.01,flat:1,make:function(){var o=new T.Mesh(G("miso",function(){return displace(new T.SphereGeometry(.09,10,8),.12,20,6)}),MM("miso",{color:"#A9662B",roughness:.6}));o.scale.set(1,.22,1);return o}},
+    starch:{n:18,s:.01,make:function(){return new T.Mesh(G("sp12",function(){return new T.SphereGeometry(.013,6,4)}),MM("starch",{color:"#FFFFFF",roughness:.95}))}}
+  };
+  function sauce(k,m){return grp(new T.Mesh(G("sdish",function(){return new T.LatheGeometry([[0,.01],[.16,.01],[.23,.09],[.21,.09],[.15,.03],[0,.03]].map(function(p){return new T.Vector2(p[0],p[1])}),24)}),ceramic),
+      at(new T.Mesh(G("sfill",function(){var g=new T.CircleGeometry(.19,20);g.rotateX(-PI/2);return g}),m),0,.065,0))}
+  function roll(k,bg,fat){var m=MM(k,{map:tMarble(k,bg,fat,16,6),side:T.DoubleSide,roughness:.45}),a=new T.Mesh(G("rollA",function(){return new T.CylinderGeometry(.075,.075,.32,18,1,true,0,5.3)}),m),
+      b=new T.Mesh(G("rollB",function(){return new T.CylinderGeometry(.045,.045,.32,14,1,true,2,5.6)}),m),o=grp(a,b);o.rotation.x=PI/2;return grp(o)}
+  var MEAT={
+    cart:{n:7,s:.16,make:function(R){var c=new T.Mesh(G("cartM",function(){return displace(new T.SphereGeometry(.17,14,10),.1,11,3)}),MM("cartM",{map:tMarble("cartM","#DC9A86","#F3E2D5",10,5),roughness:.5}));c.scale.set(1.15,.78,.95);
+        var m=new T.Mesh(G("cartC",function(){return new T.TorusGeometry(.1,.036,8,16,PI)}),MM("cartC",{color:"#F7F1E3",roughness:.25,envMapIntensity:.9}));m.position.set(0,.07,0);m.rotation.set(.5,R()*3,0);return grp(c,m)}},
+    butt:{n:7,s:.14,make:function(){return new T.Mesh(G("butt",function(){return displace(new T.BoxGeometry(.28,.24,.26,3,3,3),.05,12,5)}),MM("butt",{map:tMarble("butt","#C8665A","#F1DFD4",12,7),roughness:.5}))}},
+    shank:{n:2,s:.2,flat:1,make:function(){return new T.Mesh(G("shank",function(){var p=[];for(var i=0;i<=16;i++){var t=i/16;p.push(new T.Vector2(.21*Math.pow(Math.sin(PI*t),.55)+.004,(t-.5)*1.0))}var g=displace(new T.LatheGeometry(p,20),.04,8,2);g.rotateZ(PI/2);return g}),
+        MM("shank",{map:tFiber("shank","#8A2F29","#D8B9AE",34,5),roughness:.5}))}},
+    slice:{n:8,s:.08,flat:1,make:function(){return roll("slice","#E2827A","#F7EAE4")}},
+    bslice:{n:8,s:.08,flat:1,make:function(){return roll("bslice","#A22E28","#EBD3CC")}},
+    jowl:{n:2,s:.07,flat:1,make:function(){var o=new T.Mesh(G("jowl",function(){return displace(new T.SphereGeometry(.42,22,14),.06,7,4)}),MM("jowl",{map:tMarble("jowl","#DC8F7C","#F6E6DB",40,2.5),roughness:.45}));o.scale.set(1,.17,.62);return o}},
+    bstir:{n:10,s:.02,flat:1,make:function(){var o=new T.Mesh(G("bstir",function(){return displace(new T.CylinderGeometry(.17,.17,.026,14,2),.08,13,7)}),MM("bstir",{map:tMarble("bstir","#972B26","#D9B0A6",7,3),roughness:.45}));o.scale.set(1.2,1,.82);return o}}
+  };
+
+  /* ---------- 放置與動畫 ---------- */
+  var tw=[],dirty=true,shown={},first=true,curTop=Y0+HH*.5,mode="xray";
+  function tween(d,fn,delay){if(reduce){fn(1);dirty=true;return}tw.push({t0:performance.now()+(delay||0),d:d,fn:fn})}
+  function drop(o,y,n){if(reduce)return;o.visible=false;tween(430,function(k){o.visible=true;o.position.y=y+2.4*(1-k)},n*34)}
+  function setLiquid(top){liquid.scale.y=Math.max(.02,top-Y0);surf.position.y=top+.004;curTop=top}
+  function update(force){var m=meat(),p=pick(),sv=m.kind==="sv",vol=sv?CAP*.62:totalVol(),ratio=clamp(vol/CAP,.03,1),top=Y0+HH*ratio;
+    while(contents.children.length)contents.remove(contents.children[0]);
+    var now={},seq=0;
+    function put(key,kit,where,flat){now[key]=1;var isNew=force||(!first&&!shown[key]),R=rng(hash(key));
+      for(var j=0;j<kit.n;j++){var o=kit.make(R),w=grp(o),v=where(R,j,kit.n,kit);
+        if(v[3]!==undefined)w.rotation.set(0,v[3],0);else if(flat||kit.flat)w.rotation.set((R()-.5)*.35,R()*6.283,(R()-.5)*.35);else w.rotation.set(R()*6.283,R()*6.283,R()*6.283);
+        w.position.set(v[0],v[1],v[2]);w.traverse(function(q){if(q.isMesh)q.castShadow=true});contents.add(w);if(isNew)drop(w,v[1],seq++)}}
+    function inPot(sink){return function(R,j,n,k){var px=(R()*2-1)*(WI/2-.24),pz=(R()*2-1)*(DI/2-.22),lo=Y0+.16,hi=Math.max(lo,top-k.s*.2);
+      var y=sink?lo+(hi-lo)*(.25+R()*.75):(R()<.72?top-k.s*.15+R()*k.s*.3:lo+(hi-lo)*R());return[px,y,pz]}}
+    function onDish(P,slot,slots){return function(R,j,n,k){var a=slot/Math.max(slots,1)*6.283+.9,c=slots>1?.4:0,rad=n>1?.24*Math.sqrt(R()):0,b=R()*6.283;
+      return[P[0]+Math.cos(a)*c+Math.cos(b)*rad,.07+k.s*.6+(n>1&&k.s>.05?R()*.05:R()*.02),P[1]+Math.sin(a)*c+Math.sin(b)*rad]}}
+    function rows(P){return function(R,j){return[P[0]+(j%4-1.5)*.21,.14,P[1]+(Math.floor(j/4)-.5)*.38,PI/2*0]}}
+    var bagY=top-.42;
+    plateA.visible=m.kind==="base";plateB.visible=(sv?p.zones.plate:p.zones.end).some(function(id){return KIT[id]});
+    if(sv){
+      var bag=new T.Mesh(G("bag",function(){return new T.BoxGeometry(2.1,.3,1.3)}),MM("bag",{color:"#EAF6FF",transparent:true,opacity:.18,roughness:.1,depthWrite:false}));bag.position.set(0,bagY,0);bag.renderOrder=1;contents.add(bag);
+      var be=new T.LineSegments(G("bagE",function(){return new T.EdgesGeometry(new T.BoxGeometry(2.1,.3,1.3))}),G("bagL",function(){return new T.LineBasicMaterial({color:0x2F5F8A})}));be.position.copy(bag.position);contents.add(be);
+      put("meat:"+state.meat,MEAT[state.meat],function(R,j,n){return n<=2?[(j-.5)*.98,bagY,0]:[(j%5-2)*.37,bagY-.03+j*.008,(Math.floor(j/5)-.5)*.46]},true);
+      p.zones.bag.forEach(function(id){if(KIT[id])put("bag:"+id,KIT[id],function(R){return[(R()*2-1)*.85,bagY+.085,(R()*2-1)*.5]},true)});
+      var pl=p.zones.plate.filter(function(id){return KIT[id]});
+      pl.forEach(function(id,k){put("plate:"+id,KIT[id],onDish(PB,k,pl.length),true)});
+    }else{
+      if(m.kind==="slow")put("meat:"+state.meat,MEAT[state.meat],inPot(true));
+      else put("meat:"+state.meat,MEAT[state.meat],rows(PA),true);
+      p.zones.start.concat(p.zones.late).forEach(function(id){if(KIT[id])put("pot:"+id,KIT[id],inPot(false))});
+      var en=p.zones.end.filter(function(id){return KIT[id]});
+      en.forEach(function(id,k){put("plate:"+id,KIT[id],onDish(PB,k,en.length),true)});
+    }
+    shown=now;
+    var col=sv?"#4FA3DE":"#DDBF6A",st=p.zones.start||[];
+    if(!sv){var red=st.indexOf("tomato")>=0||st.indexOf("kimchi")>=0||st.indexOf("douban")>=0,soy=st.indexOf("soy")>=0;col=soy?(red?"#8A4428":"#7A4E28"):(red?"#D07A4A":col)}
+    liquidM.color.set(col);surf.visible=!sv;
+    var from=curTop;if(first||reduce)setLiquid(top);else tween(450,function(k){setLiquid(from+(top-from)*k)});
+    lCur.say(sv?"水浴 "+m.temp+"°C":"目前約 "+vol.toFixed(1)+" L",sv?"#1D4E9E":(vol<HALF?"#A86400":(vol>MAXV?"#B3261E":"#1F7A4D")));
+    lCur.position.set(2.2,top+.42,1.75);
+    first=false;applyMode()}
+
+  /* ---------- 兩種檢視：實體 / 透視 ---------- */
+  function applyMode(){var x=mode!=="solid",sv=meat().kind==="sv";
+    [[steel,.1],[dark,.1],[black,.45],[front,.2]].forEach(function(a){a[0].transparent=x;a[0].opacity=x?a[1]:1;a[0].depthWrite=!x;a[0].needsUpdate=true});
+    liquidM.opacity=sv?.28:(x?.5:.82);outl.forEach(function(o){o.visible=x});
+    rHalf.visible=rMax.visible=lHalf.visible=lMax.visible=x&&!sv;lCur.visible=x;front.emissiveIntensity=x?.12:.6;dirty=true}
+  function setMode(m){mode=m;applyMode()}
+
+  /* ---------- 鏡頭：停在選定的視角；拖動畫面就變成自由視角 ---------- */
+  var K={p:[6.5,4.2,8.5],a:[.3,.9,.3],lens:35},userCam=false,api={onFree:null};
+  function applyCam(){cam.position.set(K.p[0],K.p[1],K.p[2]);cam.lookAt(K.a[0],K.a[1],K.a[2]);
+    var f=2*Math.atan(Math.tan(Math.atan(18/K.lens))/cam.aspect)*180/PI;if(Math.abs(f-cam.fov)>.01){cam.fov=f;cam.updateProjectionMatrix()}}
+  function rel(){return[K.p[0]-K.a[0],K.p[1]-K.a[1],K.p[2]-K.a[2]]}
+  function freeNow(){if(!userCam){userCam=true;if(api.onFree)api.onFree()}}
+  function orbit(dx,dy){var v=rel(),r=Math.hypot(v[0],v[1],v[2])||1,az=Math.atan2(v[0],v[2])-dx*.008,el=clamp(Math.asin(clamp(v[1]/r,-1,1))+dy*.006,.03,1.52),ce=Math.cos(el);
+    K.p=[K.a[0]+r*Math.sin(az)*ce,K.a[1]+r*Math.sin(el),K.a[2]+r*Math.cos(az)*ce];dirty=true}
+  function dollyTo(r2){var v=rel(),r=Math.hypot(v[0],v[1],v[2])||1,k=clamp(r2,1.5,40)/r;K.p=[K.a[0]+v[0]*k,K.a[1]+v[1]*k,K.a[2]+v[2]*k];dirty=true}
+  var tcv=document.createElement("canvas");tcv.width=256;tcv.height=144;var tcx=tcv.getContext("2d");
+  function snap(k,m){var k0=K,m0=mode;K=k;mode=m;applyMode();applyCam();renderer.render(scene,cam);tcx.drawImage(cv,0,0,256,144);var u=tcv.toDataURL("image/jpeg",.72);K=k0;mode=m0;applyMode();return u}
+  var pd=null,ray=new T.Raycaster(),v2=new T.Vector2();
+  function hitBtn(e){if(mode!=="solid")return null;var r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));cam.updateMatrixWorld();ray.setFromCamera(v2,cam);
+    var h=ray.intersectObject(panel,false)[0];if(!h||!h.uv)return null;var ux=h.uv.x*PW,uy=(1-h.uv.y)*PH,f=null;
+    BTN.forEach(function(b){if(ux>=b.x-6&&ux<=b.x+b.w+6&&uy>=b.y-5&&uy<=b.y+b.h+5)f=b});return f}
+  function release(fire){if(!pressed)return;clearTimeout(pressed.t);clearInterval(pressed.iv);var q=pressed;pressed=null;if(fire&&!q.held)$(q.b.id).click();else drawPanel()}
+  var pts={},pinch=null;
+  function npts(){return Object.keys(pts).length}
+  function two(){var k=Object.keys(pts),a=pts[k[0]],b=pts[k[1]];return Math.hypot(a.x-b.x,a.y-b.y)||1}
+  cv.addEventListener("pointerdown",function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    if(npts()===2){release(false);var v=rel();pinch={d:two(),r:Math.hypot(v[0],v[1],v[2])};pd=null;return}
+    var b=hitBtn(e);pd={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0,btn:!!b};
+    if(!b)return;pressed={b:b,held:false};drawPanel();
+    if(b.id==="kUp"||b.id==="kDown"){var d=b.id==="kUp"?1:-1;pressed.t=setTimeout(function(){if(!pressed)return;pressed.held=true;adjust(d,true);pressed.iv=setInterval(function(){adjust(d,true)},420)},480)}
+    else if(b.id==="kStart")pressed.t=setTimeout(function(){if(!pressed)return;pressed.held=true;pressStart(true)},650)});
+  cv.addEventListener("pointermove",function(e){var q=pts[e.pointerId];if(!q)return;q.x=e.clientX;q.y=e.clientY;
+    if(pinch&&npts()===2){freeNow();dollyTo(pinch.r*pinch.d/two());return}
+    if(!pd||pd.id!==e.pointerId)return;var dx=e.clientX-pd.x,dy=e.clientY-pd.y;pd.x=e.clientX;pd.y=e.clientY;pd.moved+=Math.abs(dx)+Math.abs(dy);
+    if(pd.btn){if(pd.moved>14)release(false);return}
+    if(pd.moved<6)return;freeNow();orbit(dx,dy)});
+  function endPt(e,fire){delete pts[e.pointerId];if(npts()<2)pinch=null;if(pd&&pd.id===e.pointerId){var b=pd.btn;pd=null;if(b)release(fire)}}
+  cv.addEventListener("pointerup",function(e){endPt(e,true)});
+  cv.addEventListener("pointercancel",function(e){endPt(e,false)});
+  cv.addEventListener("contextmenu",function(e){e.preventDefault()});
+
+  /* ---------- 迴圈與尺寸 ---------- */
+  function size(){var w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true}
+  if(window.ResizeObserver)new ResizeObserver(size).observe(host);else window.addEventListener("resize",size);
+  size();
+  function tick(now){if(tw.length){for(var i=tw.length-1;i>=0;i--){var a=tw[i],k=(now-a.t0)/a.d;if(k<0)continue;if(k>=1){a.fn(1);tw.splice(i,1)}else a.fn(1-Math.pow(1-k,3))}dirty=true}
+    if(dirty){dirty=false;applyCam();renderer.render(scene,cam)}requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);
+  window.__panelXY=function(id){var b=BTN.filter(function(q){return q.id===id})[0],r=cv.getBoundingClientRect();applyCam();cam.updateMatrixWorld();
+    var v=new T.Vector3(((b.x+b.w/2)/PW-.5)*PWW,PYC+PHH/2-(b.y+b.h/2)/PH*PHH,D/2).project(cam);return[r.left+(v.x+1)/2*r.width,r.top+(1-v.y)/2*r.height]};
+  api.update=update;api.panel=drawPanel;api.setMode=setMode;api.snap=snap;
+  api.setCam=function(k){K={p:k.p.slice(),a:k.a.slice(),lens:k.lens};dirty=true};
+  api.busy=function(){return tw.length>0};api.isFree=function(){return userCam};api.unfree=function(){userCam=false};
+  return api;
+}
+
+/* ---------- 視角：幾個固定機位，點縮圖切換。沒有時間軸，也不自動播放 ---------- */
+var plan=null,viewMode="xray",activeShot=-1;
+function buildPlan(){var m=meat(),p=pick(),t=target(),sv=m.kind==="sv",base=m.kind==="base",L=[];
+  var pot=names(sv?p.zones.bag:p.zones.start.concat(p.zones.late)),fin=names(sv?p.zones.plate:p.zones.end);
+  var setTxt=t.mode==="slow"?"SLOW COOK · "+t.heat+" · "+fmtDur(t.time):"SOUS VIDE · "+t.temp+"°C · "+fmtDur(t.time);
+  function add(name,lens,pos,aim,mode,note,tag){L.push({name:name,lens:lens,to:pos,aim_to:aim,mode:mode,note:note,tag:tag||""})}
+  add("全景",35,[4.7,3.6,7.4],[.3,.9,.3],"xray","從右前方看整台鍋。這一鍋的主角是"+m.name+"。");
+  if(sv){
+    add("鍋口",28,[.8,6.1,2.9],[0,1.1,0],"xray","從鍋口上方往下看。"+m.name+(pot?"和"+pot:"")+"封在袋子裡，整包泡在水面下。","pot");
+    add("水浴",50,[-4.4,1.4,5.6],[0,1.0,.4],"xray","貼近檯面從側面看。水加到 MAX 線下方，袋子沒有浮出水面。");
+  }else{
+    var inPot=(base?[]:[m.name]).concat(pot?[pot]:[]).join("、");
+    add("鍋口",28,[.8,6.1,2.9],[0,1.1,0],"xray","從鍋口上方往下看。"+(inPot?inPot+"在鍋裡，":"")+"熱水 "+p.water+" ml。加料的時候，食材會從這裡掉進去。","pot");
+    add("水位",50,[-4.4,1.4,5.6],[0,1.0,.4],"xray","貼近檯面從側面看。水面目前約 "+totalVol().toFixed(1)+" 公升，要落在半鍋線和上限線之間。");
+  }
+  add("面板",45,[0,1.25,5.9],[0,1.03,1.46],"solid","正對機身面板。這一鍋要設成 "+setTxt+"，直接點上面的按鍵。","keys");
+  add("外觀",35,[5.6,3.0,5.4],[0,1.0,.4],"solid","從右前方看實體外殼：不鏽鋼機身、玻璃蓋和兩側把手。");
+  if(base)add("肉片",45,[-5.4,2.0,4.4],[-3.5,.2,1.55],"xray","左邊盤子上的"+m.name+"。湯重新燒熱之後才下鍋，涮到熟就撈。");
+  if(sv)add("盛盤",40,[4.7,2.0,4.2],[3.3,.2,1.6],"xray","右邊的盤子。"+m.after[0]+(fin?"，配"+fin:"")+"。");
+  else add("配料盤",30,[3.8,4.4,5.2],[1.8,.5,1.1],"xray",fin?"右邊盤子上的"+fin+"，起鍋前才放。":"右邊的位置留給起鍋前才放的料，目前沒有。");
+  return{title:"慢燉鍋｜"+m.name+(sv?"舒肥":(base?"火鍋":"湯")),shots:L}}
+function camOf(sh){return{p:sh.to,a:sh.aim_to,lens:sh.lens}}
+function caption(){var el=$("stageStatus");if(!el)return;
+  if(viewMode==="solid"&&sim){el.className="caption say";el.lastChild.textContent=coach().text}
+  else{el.className="caption status "+(el.getAttribute("data-c")||"ok");el.lastChild.textContent=el.getAttribute("data-t")||""}}
+function setView(m){viewMode=m;$(m==="solid"?"vmS":"vmX").checked=true;if(S3)S3.setMode(m);caption()}
+function two2(n){return(n<10?"0":"")+n}
+function showShot(i){Array.prototype.forEach.call($("rail").children,function(el,k){el.classList.toggle("on",k===i);if(k===i)el.setAttribute("aria-current","true");else el.removeAttribute("aria-current")})}
+function goShot(i){if(!plan||!S3)return;i=Math.max(0,Math.min(plan.shots.length-1,i));var sh=plan.shots[i];activeShot=i;setView(sh.mode);S3.unfree();S3.setCam(camOf(sh));showShot(i)}
+function shotIndex(tag){for(var i=0;i<plan.shots.length;i++)if(plan.shots[i].tag===tag)return i;return 0}
+function onAdded(){if(S3&&plan&&viewMode!=="xray")goShot(shotIndex("pot"))}
+function onMeat(){if(S3&&plan)goShot(0)}
+function buildRail(){$("rail").innerHTML=plan.shots.map(function(sh,i){return '<button type="button" class="vchip" data-i="'+i+'"><span class="mono">'+two2(i+1)+'</span>'+esc(sh.name)+'</button>'}).join("")}
+function syncPlan(){if(!S3)return;var np=buildPlan(),redo=!plan||np.shots.length!==plan.shots.length||np.title!==plan.title||np.shots.some(function(q,i){return q.name!==plan.shots[i].name});plan=np;
+  $("planTitle").textContent=plan.title;
+  if(redo){buildRail();goShot(activeShot<0?0:Math.min(activeShot,plan.shots.length-1))}else showShot(activeShot)}
+function wirePlan(){if(!S3)return;
+  $("rail").addEventListener("click",function(e){var b=e.target.closest(".vchip");if(b)goShot(+b.getAttribute("data-i"))});
+  ["vmS","vmX"].forEach(function(id){$(id).addEventListener("change",function(e){setView(e.target.value)})});
+  $("camReset").addEventListener("click",function(){goShot(activeShot)});
+  $("goSolid").addEventListener("click",function(){goShot(shotIndex("keys"))})}
+
+/* ---------- 啟動 ---------- */
+function render(){renderSummary();renderZones();renderPalette();renderPot();if(S3)S3.update();renderSim();renderInfo();renderTips();renderPlan();renderChecks();syncPlan();renderFavs();saveState();
+  if(!lastHint.text)$("hint").textContent=defaultHint()}
+function start(data){
+  if(!(data&&data.meat))data=LS.get("sc-state")||{};
+  if(data&&data.meat&&MEATS[data.meat]){state.meat=data.meat;state.heat=data.heat==="hi"?"hi":"lo";state.start=/^\d\d:\d\d$/.test(data.start)?data.start:"00:00";
+    if(data.picks)MEAT_ORDER.forEach(function(k){var sp=sanePick(k,data.picks[k]);if(sp)state.picks[k]=sp})}
+  buildMeats();$("startTime").value=state.start;$(state.heat==="hi"?"heatHi":"heatLo").checked=true;
+  $("heatLo").addEventListener("change",function(){state.heat="lo";resetSim();render()});
+  $("heatHi").addEventListener("change",function(){state.heat="hi";resetSim();render()});
+  $("startTime").addEventListener("input",function(e){if(e.target.value){state.start=e.target.value;render()}});
+  $("water").addEventListener("input",function(e){pick().water=+e.target.value;renderPot();renderTips();renderPlan();if(S3)S3.update();renderFavs();saveState()});
+  $("resetCombo").addEventListener("click",function(){state.picks[state.meat]=clone(DEFAULTS[state.meat]);setHint("換回"+meat().name+"的推薦組合。",false);render()});
+  wireSim();try{S3=init3D()}catch(e){S3=null}
+  if(S3){$("pot").style.display="none";document.querySelector(".machine").classList.add("sr3d")}else document.body.classList.add("no3d");
+  wireMode();wireFavs();wirePlan();
+  resetSim();render();
+  try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(function(){return clone(state)})}catch(e){}
+}
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+})();
+</script>
+</body>
+</html>
